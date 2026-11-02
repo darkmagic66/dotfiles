@@ -27,6 +27,7 @@ common:
   - just
   - bun
   - steam
+  - hermes-agent     # Nous Research AI agent; brew formula, AUR (apt/dnf fall back to upstream install.sh)
 
 linux:     # pacman; arch-family only
   - kitty
@@ -44,6 +45,7 @@ linux:     # pacman; arch-family only
   - zed
   - fuzzel
   - notion-app-electron
+  - obsidian
   - firefox
   - brave-bin
   - bitwarden
@@ -60,6 +62,7 @@ macos_casks:    # brew --cask (alacritty excluded: Gatekeeper-blocked; kitty is 
   - visual-studio-code
   - zed
   - notion
+  - obsidian                     # note taking on local markdown vaults (linux group: pacman extra)
   - raycast
   - orbstack                     # Docker Desktop replacement (cask)
   - intellij-idea-ce             # IntelliJ IDEA Community (free)
@@ -94,5 +97,6 @@ windows:        # winget ids — sketch
   - sharkdp.fd
   - Neovim.Neovim
   - Notion.Notion
+  - Obsidian.Obsidian
   - Brave.Brave
   - Bitwarden.Bitwarden

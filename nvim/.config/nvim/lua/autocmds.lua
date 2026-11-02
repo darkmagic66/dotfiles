@@ -38,3 +38,34 @@ vim.api.nvim_create_autocmd("FileType", {
     end
   end,
 })
+
+-- Hybrid line numbers: relative while navigating, absolute while typing.
+-- relativenumber is window-local, so it is set through vim.wo. The value in
+-- effect at InsertEnter is remembered per window and restored on InsertLeave,
+-- which keeps a manual <leader>rn toggle from being silently overridden.
+-- Special buffers (dashboard, cheatsheet, terminals) are skipped: NvChad turns
+-- numbers off for them itself.
+local numbers = vim.api.nvim_create_augroup("HybridLineNumbers", { clear = true })
+
+vim.api.nvim_create_autocmd("InsertEnter", {
+  group = numbers,
+  desc = "absolute line numbers while inserting",
+  callback = function()
+    if vim.bo.buftype ~= "" then
+      return
+    end
+    vim.w.hybrid_relativenumber = vim.wo.relativenumber
+    vim.wo.relativenumber = false
+  end,
+})
+
+vim.api.nvim_create_autocmd("InsertLeave", {
+  group = numbers,
+  desc = "restore relative line numbers after insert",
+  callback = function()
+    if vim.bo.buftype ~= "" then
+      return
+    end
+    vim.wo.relativenumber = vim.w.hybrid_relativenumber == true
+  end,
+})

@@ -74,7 +74,7 @@ live in scripts. Group semantics (enforced by adapters in
 
 | Group | Installed by | Rule |
 |---|---|---|
-| `common` | brew formulas + pacman + apt + dnf | Name must exist in **all four** managers. If apt/dnf lack it, do NOT put it here. |
+| `common` | brew formulas + pacman + apt + dnf | Name must exist in **all four** managers. If apt/dnf lack it, add a skip + official-installer fallback in `debian.sh`/`fedora.sh` (see `bun`, `hermes-agent`). |
 | `linux` | pacman (arch family) | Arch-only names (`-bin` AUR names do NOT go here; AUR extras stay in `pacman.sh`) |
 | `macos_extra` | brew formulas | Mac-only formula additions (e.g. `yazi` — also in `linux` because apt/dnf lack it) |
 | `macos_casks` | brew casks, all macs | GUI apps every mac gets (company M3 included) |
@@ -139,10 +139,10 @@ AeroSpace config: `mac/aerospace/.aerospace.toml`, auto-reloads on save.
 
 ## What gets installed (from `packages/manifest.yaml`)
 
-- **common (all machines)**: git, zsh, stow, tmux, jq, eza, gnupg, neovim, mise, atuin, htop, fd, fzf, zoxide, bat, ripgrep, zip, unzip, curl, wget, git-delta, tree-sitter-cli, lazygit, just, bun, steam
-- **arch family**: kitty, ghostty, waybar, yazi, awww, brightnessctl, wl-clipboard, powerline-fonts, ncdu, playerctl, udisks2, blueman, zed, fuzzel, bitwarden, obs-studio + AUR (visual-studio-code-bin, python-xxh) + services
-- **macOS**: formulas (common + yazi, xxh, tldr, asciinema, `anomalyco/tap/opencode-v2`; system curl kept) + casks (kitty, ghostty, firefox, brave-browser, bitwarden, visual-studio-code, zed, notion, raycast, orbstack, obs, steam, vorssaint) + `role_personal` only (aldente, karabiner-elements, `nikitabobko/tap/aerospace`, `y3owk1n/tap/neru`)
-- **Debian/Fedora**: zed installer + Microsoft's apt/dnf repo for vscode; `common` name maps apply (`fd`→`fd-find`, `just`→`rust-just`); `bun` skipped from apt/dnf (no Debian/Ubuntu or Fedora package) and installed via the official bun.sh installer
+- **common (all machines)**: git, zsh, stow, tmux, jq, eza, gnupg, neovim, mise, atuin, htop, fd, fzf, zoxide, bat, ripgrep, zip, unzip, curl, wget, git-delta, tree-sitter-cli, lazygit, just, bun, steam, hermes-agent
+- **arch family**: kitty, ghostty, waybar, yazi, awww, brightnessctl, wl-clipboard, powerline-fonts, ncdu, playerctl, udisks2, blueman, zed, fuzzel, bitwarden, obsidian, obs-studio + AUR (visual-studio-code-bin, python-xxh) + services
+- **macOS**: formulas (common + yazi, xxh, tldr, asciinema, `anomalyco/tap/opencode-v2`; system curl kept) + casks (kitty, ghostty, firefox, brave-browser, bitwarden, visual-studio-code, zed, notion, obsidian, raycast, orbstack, obs, steam, vorssaint) + `role_personal` only (aldente, karabiner-elements, `nikitabobko/tap/aerospace`, `y3owk1n/tap/neru`)
+- **Debian/Fedora**: zed installer + Microsoft's apt/dnf repo for vscode; `common` name maps apply (`fd`→`fd-find`, `just`→`rust-just`); `bun` and `hermes-agent` skipped from apt/dnf (no Debian/Ubuntu or Fedora package) and installed via their official installers (bun.sh, hermes-agent.nousresearch.com)
 
 Editors: nvim (NvChad on lazy.nvim), zed, vscode.
 

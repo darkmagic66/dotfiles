@@ -40,10 +40,10 @@ run_arch_install() {
       fi
       if (( dry_run )); then
         # Dry-run: app-level heuristic only (no repo probing) so the printed
-        # plan stays fully offline.
+        # plan stays fully offline. hermes-agent is AUR-only but not -bin/-git.
         case "$name" in
-          *-bin|*-git) aur_names+="${aur_names:+ }${name}" ;;
-          *)           names+="${names:+ }${name}" ;;
+          *-bin|*-git|hermes-agent) aur_names+="${aur_names:+ }${name}" ;;
+          *)                        names+="${names:+ }${name}" ;;
         esac
       elif pacman -Si "$name" >/dev/null 2>&1; then
         names+="${names:+ }${name}"

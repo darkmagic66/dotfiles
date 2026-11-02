@@ -6,5 +6,8 @@
   "keybinds": {
     "session.tab.previous": "alt+h,super+shift+h,ctrl+shift+tab,alt+up",
     "session.tab.next": "alt+l,super+shift+l,ctrl+tab,alt+down"
+  },
+  "session": {
+    "thinking": "hide"
   }
 }

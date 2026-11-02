@@ -169,7 +169,7 @@ gaps.outer.right =      8
     alt-w = 'close'                                  # SUPER+W close window
     alt-e = 'exec-and-forget open -a Finder'         # SUPER+E file manager
     alt-v = 'layout floating tiling'                 # SUPER+V float toggle
-    alt-f = 'fullscreen'                             # (no Hyprland equiv; mac necessity)
+    # alt-f = 'fullscreen'                             # (no Hyprland equiv; mac necessity)
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'

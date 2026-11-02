@@ -6,10 +6,40 @@
       "designcraft": {
         "type": "local",
         "command": [
-          "/Users/yuki/designcraft/target/release/designcraft-cli",
+          "/Users/yuki/src/bin/designcraft-cli",
           "mcp",
           "--connect",
           "7979"
+        ]
+      },
+      "vectorcraft": {
+        "type": "local",
+        "command": [
+          "/Users/yuki/src/bin/vectorcraft-cli",
+          "mcp",
+          "--connect",
+          "127.0.0.1:7980"
+        ]
+      },
+      "photocraft": {
+        "type": "local",
+        "command": [
+          "/Users/yuki/src/bin/photocraft-cli",
+          "mcp",
+          "--bridge",
+          "127.0.0.1:7981",
+          "--control-token-file",
+          "/Users/yuki/.config/photocraft/control.token"
+        ]
+      },
+      "gimp": {
+        "type": "local",
+        "command": [
+          "/Users/yuki/.local/share/mise/installs/uv/latest/uv-aarch64-apple-darwin/uv",
+          "run",
+          "--directory",
+          "/Users/yuki/src/gimp-mcp",
+          "gimp_mcp_server.py"
         ]
       }
     }

@@ -30,7 +30,8 @@ run_debian_install() {
   # `fd` symlink is created post-install below. `just` is named `rust-just`
   # on Debian/Ubuntu (the binary is still `just`). `bun` has no Debian/Ubuntu
   # package at all — it is skipped here and installed from the official
-  # installer below. All other common names are valid apt package names as-is.
+  # installer below. `hermes-agent` likewise has no Debian/Ubuntu package.
+  # All other common names are valid apt package names as-is.
   local group group_names name
   group_names="$(manifest_packages common)" \
     || die "manifest: cannot resolve package group 'common'; no packages installed"
@@ -39,6 +40,7 @@ run_debian_install() {
     [ "$name" = "fd" ] && name="fd-find"
     [ "$name" = "just" ] && name="rust-just"
     [ "$name" = "bun" ] && continue
+    [ "$name" = "hermes-agent" ] && continue
     names+="${names:+ }${name}"
   done
   # Debian-specific base deps (kept hardcoded, spec G2)
@@ -104,6 +106,14 @@ run_debian_install() {
   elif ! command -v bun >/dev/null 2>&1; then
     echo "Installing bun..."
     curl -fsSL https://bun.sh/install | bash
+  fi
+
+  # --- hermes-agent (no Debian/Ubuntu package; official installer → ~/.hermes) -
+  if (( dry_run )); then
+    log "[dry-run] hermes-agent (only when 'hermes' missing): curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash   (installs to ~/.hermes)"
+  elif ! command -v hermes >/dev/null 2>&1; then
+    echo "Installing hermes-agent..."
+    curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
   fi
 
   # --- Zed (official installer; not in Debian repos; ~/.local/bin/zed) --------
