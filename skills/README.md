@@ -17,7 +17,10 @@ skills/
 ├── explaining-concepts/   (plain folder, your single SKILL.md)
 ├── backseat/              (plain folder, your edited copy of skill-tissue's backseat)
 ├── write-type-safe-typescript/ (plain folder, your single SKILL.md)
-└── review-ubiquitous-language/ (plain folder, your single SKILL.md)
+├── review-ubiquitous-language/ (plain folder, your single SKILL.md)
+├── frontend-design/       (plain folder, vendored from anthropics/skills, Apache 2.0)
+├── mcp-builder/           (plain folder, vendored from anthropics/skills, adapted for OpenCode)
+└── skill-creator/         (plain folder, vendored from anthropics/skills, adapted for OpenCode)
 ```
 
 ## Setup on a new machine

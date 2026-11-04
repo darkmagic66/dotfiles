@@ -1,0 +1,4 @@
+# Only the optional direct-connection preflight in evaluation.py needs this
+# (`pip install mcp`). The evaluation itself runs through `opencode run`
+# and needs no Python model SDK.
+mcp>=1.1.0
