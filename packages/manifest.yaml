@@ -5,6 +5,7 @@ common:
   - zsh
   - stow
   - tmux
+  - herdr                    # coding-agent terminal multiplexer; brew formula, AUR (apt/dnf fall back to herdr.dev install.sh)
   - jq
   - eza
   - gnupg
@@ -27,6 +28,7 @@ common:
   - just
   - bun
   - steam
+  - mpv
   - hermes-agent     # Nous Research AI agent; brew formula, AUR (apt/dnf fall back to upstream install.sh)
 
 linux:     # pacman; arch-family only
@@ -70,6 +72,7 @@ macos_casks:    # brew --cask (alacritty excluded: Gatekeeper-blocked; kitty is 
   - discord                      # chat (also in linux group: pacman)
   - obs                          # OBS Studio — streaming/recording (linux group: obs-studio)
   - steam                        # game client; in common too, but mac only has this cask (no brew formula)
+  - iina                          # mpv-based GUI video player (Spotlight/Raycast-native app bundle)
   - vorssaint                    # menu bar toolkit (volume mixer, system monitor, app switcher)
 
 macos_extra:    # brew formulas beyond common
@@ -77,6 +80,7 @@ macos_extra:    # brew formulas beyond common
   - tldr
   - asciinema
   - yazi                          # terminal file manager (also in linux group: pacman)
+  - mole                          # tw93/Mole Mac cleaner CLI (`mo`); macOS-only — AUR `mole` is an unrelated SSH-tunnel tool
   - anomalyco/tap/opencode-v2   # opencode v2 (tap formula; mac only)
 
 # (curl_scripts group retired — every supported OS now has a package-manager

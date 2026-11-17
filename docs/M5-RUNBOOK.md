@@ -60,10 +60,10 @@ Why here and not later: role resolution falls back to an interactive prompt (fin
    - **brew bootstrap**: brew install script runs only when `brew` is missing; otherwise skipped.
    - **shellenv eval**: `/opt/homebrew/bin/brew shellenv` (fallback `/usr/local`) is eval'd.
    - **update** runs.
-   - **Formulas** (per-package `brew install`, one failure warns and continues) from manifest `common` + `macos_extra`, **skip list `curl` explicitly** (system curl is kept): `git`/`zsh`/`stow`/`tmux`/`jq`/`eza`/`gnupg`/`neovim`/`mise`/`atuin`/`htop`/`fd`/`fzf`/`zoxide`/`bat`/`ripgrep`/`zip`/`unzip`/`wget`/`git-delta`/`tree-sitter-cli`/`lazygit`/`xxh`/`tldr`/`asciinema`/`anomalyco/tap/opencode-v2`.
+   - **Formulas** (per-package `brew install`, one failure warns and continues) from manifest `common` + `macos_extra`, **skip list `curl` explicitly** (system curl is kept): `git`/`zsh`/`stow`/`tmux`/`herdr`/`jq`/`eza`/`gnupg`/`neovim`/`mise`/`atuin`/`htop`/`fd`/`fzf`/`zoxide`/`bat`/`ripgrep`/`zip`/`unzip`/`wget`/`git-delta`/`tree-sitter-cli`/`lazygit`/`xxh`/`tldr`/`asciinema`/`anomalyco/tap/opencode-v2`.
    - **Casks** (per-cask `brew install --cask`, one failure warns and continues) from manifest `macos_casks` + `role_personal` since `ROLE=personal`: `kitty`, `firefox`, `visual-studio-code`, `zed`, `notion`, `raycast`, **+ `aldente`, `karabiner-elements`, `nikitabobko/tap/aerospace`, `y3owk1n/tap/neru` (personal role only — this is where Aldente shows up; a company machine would NOT get it)**. `alacritty` is intentionally NOT a cask (Gatekeeper-blocked; kitty is the mac terminal — alacritty config still stows).
 4. **git identity** (`setup_git.sh`): interactive `user.name`/`user.email` prompts if unset.
-5. **Stow** (`bootstrap.d/lib/config.sh`): `resolve_role` prints `Resolved role: personal (host: …)` (or prompts once; answer persists to `~/.config/dotfiles/role`), then `stow -t "$HOME" zsh tmux nvim kitty alacritty ideavim opencode xxh (+ mac-gated: -d mac aerospace karabiner)`. On mac the `linux` packages (`hypr/waybar/…`) are skipped. This machine's `roles/` dirs are gitkeep-only today, so the stow step skips `roles/personal` until real content lands there.
+5. **Stow** (`bootstrap.d/lib/config.sh`): `resolve_role` prints `Resolved role: personal (host: …)` (or prompts once; answer persists to `~/.config/dotfiles/role`), then `stow -t "$HOME" zsh tmux herdr nvim kitty alacritty ideavim opencode xxh (+ mac-gated: -d mac aerospace karabiner)`. On mac the `linux` packages (`hypr/waybar/…`) are skipped. This machine's `roles/` dirs are gitkeep-only today, so the stow step skips `roles/personal` until real content lands there.
 6. **mac defaults** (`setup_mac.sh`): Finder/trackpad/keyboard/screenshots `defaults write …`.
 7. **Fonts** (`setup_fonts.sh`): symlink `fonts/*` into `~/Library/Fonts/`.
 8. **zsh** (`setup_zsh.sh`): clones plugins (powerlevel10k, autosuggestions, completions, syntax-highlighting, vi-mode) + **tpm**; prompts for **`chsh -s zsh`**.
@@ -76,6 +76,7 @@ Why here and not later: role resolution falls back to an interactive prompt (fin
 
 - restart shell (`exec $SHELL`) — p10k runs its font/wizard prompt.
 - **tmux**: open tmux, press `prefix` + `I` to install plugins.
+- **herdr**: run `herdr` — `Ctrl-s` prefix, tmux-style keys (`prefix+|` / `prefix+\` splits, `prefix+q` detach). Bare `Ctrl-h/j/k/l` moves pane focus (nvim window first, like vim-tmux-navigator); `prefix+w` opens the space picker where `j`/`k` move between spaces. Config at `~/.config/herdr/config.toml`; no plugin bootstrap needed. Verify with `herdr --version` and `herdr server reload-config` after edits (empty `diagnostics` = clean).
 - **nvim**: open nvim, run `:Mason` to install LSP servers.
 - **opencode/claude/codex**: restart to pick up the freshly symlinked skills.
 - `rtk status && rtk gain` should work (plugin already rewrites commands).

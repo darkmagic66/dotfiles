@@ -1,0 +1,106 @@
+# herdr — terminal multiplexer for coding agents (https://herdr.dev).
+# Configured tmux-style, mirroring tmux/.config/tmux/tmux.conf:
+# Ctrl-s prefix, | and \ splits, hjkl pane movement, vi copy mode,
+# gruvbox-dark palette shared with kitty/alacritty/tmux.
+#
+# Reload after edits: prefix+shift+r  (or: herdr server reload-config)
+
+# Skip first-run onboarding — this file is the setup.
+onboarding = false
+
+[keys]
+# Prefix. tmux uses C-a; here C-s.
+# Note: herdr has no send-prefix action, so tmux's "press prefix twice to
+# send a literal prefix key to the pane app" has no equivalent.
+prefix = "ctrl+s"
+
+# tmux: bind | split-window -h  →  side-by-side panes
+split_vertical = "prefix+|"
+# tmux: bind \ split-window -v  →  stacked panes
+# ("backslash" is herdr's name for \; the literal also parses)
+split_horizontal = "prefix+backslash"
+
+# tmux: prefix+h/j/k/l pane navigation — kept as the prefixed fallback.
+# The prefix-free Ctrl-h/j/k/l chords live in [[keys.command]] below.
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# tmux: bind r source-file ~/.config/tmux/tmux.conf
+# herdr reserves prefix+r for resize mode (like tmux's repeatable
+# prefix+arrow), so reload lives on prefix+shift+r (herdr default).
+reload_config = "prefix+shift+r"
+
+# tmux: base-index 1 + prefix+1..9 window jump
+switch_tab = "prefix+1..9"
+
+# Navigate mode (prefix+w, the space/workspace picker): j/k move between
+# spaces, matching tmux's vi mode-keys in choose-tree. herdr allows one key
+# per direction here, so panes take the arrows instead (h/l stay for
+# left/right). The Goto picker (prefix+g) hardcodes j/k on its own and is
+# unaffected by these.
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+navigate_pane_up = "up"
+navigate_pane_down = "down"
+
+# vim-tmux-navigator parity: bare Ctrl-h/j/k/l moves the pane focus with no
+# prefix. nav.sh forwards the chord to nvim when the focused pane runs nvim
+# (tmux's is_vim check), so nvim windows keep priority and only hand the chord
+# back to herdr when they cannot move. Every other pane moves focus directly.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "$HOME/.config/herdr/nav.sh left h"
+description = "focus pane left (nvim window when nvim is focused)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "$HOME/.config/herdr/nav.sh down j"
+description = "focus pane down (nvim window when nvim is focused)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "$HOME/.config/herdr/nav.sh up k"
+description = "focus pane up (nvim window when nvim is focused)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "$HOME/.config/herdr/nav.sh right l"
+description = "focus pane right (nvim window when nvim is focused)"
+
+[terminal]
+# tmux: default-command "${SHELL}" — empty means $SHELL (zsh here)
+default_shell = ""
+# macOS: login shell so /opt/homebrew/bin lands on PATH (kitty parity)
+shell_mode = "auto"
+
+[theme]
+# gruvbox-dark, shared with kitty/alacritty/tmux
+name = "gruvbox"
+
+[theme.custom]
+# tmux statusbar palette: red on black, current window black-on-red,
+# right segment black-on-yellow
+red = "#cc241d"
+green = "#98971a"
+yellow = "#d79921"
+blue = "#458588"
+accent = "#cc241d"
+
+[ui]
+# tmux: status-position bottom
+tab_bar_position = "bottom"
+# tmux: status-right ' %Y-%m-%d %H:%M '
+tab_bar_right = [
+  { type = "datetime", format = "%Y-%m-%d %H:%M" },
+]
+# tmux: set -g mouse on + set -g set-clipboard on (herdr defaults, explicit)
+mouse_capture = true
+copy_on_select = true
+# tmux: set-titles-string '#S:#I.#P #W' (workspace:tab ≈ session:window)
+window_title = "{workspace}:{tab}"

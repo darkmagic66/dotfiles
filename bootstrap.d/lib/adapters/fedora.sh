@@ -28,7 +28,8 @@ run_fedora_install() {
   # Minimal name mapping: `just` is named `rust-just` on Fedora (the binary
   # is still `just`). `bun` has no Fedora package at all — it is skipped here
   # and installed from the official installer below. `hermes-agent` likewise has
-  # no Fedora package. All other common names are valid dnf package names.
+  # no Fedora package. `herdr` likewise has no Fedora package.
+  # All other common names are valid dnf package names.
   local group_names name
   group_names="$(manifest_packages common)" \
     || die "manifest: cannot resolve package group 'common'; no packages installed"
@@ -37,6 +38,7 @@ run_fedora_install() {
     [ "$name" = "just" ] && name="rust-just"
     [ "$name" = "bun" ] && continue
     [ "$name" = "hermes-agent" ] && continue
+    [ "$name" = "herdr" ] && continue
     names+="${names:+ }${name}"
   done
   # Fedora-specific base deps (kept hardcoded, spec G2)
@@ -74,6 +76,14 @@ run_fedora_install() {
   elif ! command -v hermes >/dev/null 2>&1; then
     echo "Installing hermes-agent..."
     curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+  fi
+
+  # --- herdr (no Fedora package; official installer → ~/.local/bin) -----------
+  if (( dry_run )); then
+    log "[dry-run] herdr (only when 'herdr' missing): curl -fsSL https://herdr.dev/install.sh | sh   (installs to ~/.local/bin)"
+  elif ! command -v herdr >/dev/null 2>&1; then
+    echo "Installing herdr..."
+    curl -fsSL https://herdr.dev/install.sh | sh
   fi
 
   # --- Zed (official installer; not in Fedora repos; ~/.local/bin/zed) --------

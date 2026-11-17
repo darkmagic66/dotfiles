@@ -105,7 +105,7 @@ Steps:
 
 Stow packages and their gates:
 
-- Every platform: `zsh tmux nvim kitty alacritty ideavim opencode xxh git zed yazi` (`git` = delta pager config at `~/.config/git/config`; machine-local identity stays in real `~/.gitconfig`)
+- Every platform: `zsh tmux herdr nvim kitty alacritty ideavim opencode xxh git zed yazi` (`git` = delta pager config at `~/.config/git/config`; machine-local identity stays in real `~/.gitconfig`)
 - Linux only (`stow -d linux`, skipped on macOS): `hypr waybar gtk qt fontconfig`
 - Mac only (`stow -d mac`, skipped on Linux): `aerospace karabiner neru`
 - `roles/<role>/` follows the resolved machine role.
@@ -139,10 +139,10 @@ AeroSpace config: `mac/aerospace/.aerospace.toml`, auto-reloads on save.
 
 ## What gets installed (from `packages/manifest.yaml`)
 
-- **common (all machines)**: git, zsh, stow, tmux, jq, eza, gnupg, neovim, mise, atuin, htop, fd, fzf, zoxide, bat, ripgrep, zip, unzip, curl, wget, git-delta, tree-sitter-cli, lazygit, just, bun, steam, hermes-agent
+- **common (all machines)**: git, zsh, stow, tmux, herdr, jq, eza, gnupg, neovim, mise, atuin, htop, fd, fzf, zoxide, bat, ripgrep, zip, unzip, curl, wget, git-delta, tree-sitter-cli, lazygit, just, bun, steam, hermes-agent
 - **arch family**: kitty, ghostty, waybar, yazi, awww, brightnessctl, wl-clipboard, powerline-fonts, ncdu, playerctl, udisks2, blueman, zed, fuzzel, bitwarden, obsidian, obs-studio + AUR (visual-studio-code-bin, python-xxh) + services
 - **macOS**: formulas (common + yazi, xxh, tldr, asciinema, `anomalyco/tap/opencode-v2`; system curl kept) + casks (kitty, ghostty, firefox, brave-browser, bitwarden, visual-studio-code, zed, notion, obsidian, raycast, orbstack, obs, steam, vorssaint) + `role_personal` only (aldente, karabiner-elements, `nikitabobko/tap/aerospace`, `y3owk1n/tap/neru`)
-- **Debian/Fedora**: zed installer + Microsoft's apt/dnf repo for vscode; `common` name maps apply (`fd`→`fd-find`, `just`→`rust-just`); `bun` and `hermes-agent` skipped from apt/dnf (no Debian/Ubuntu or Fedora package) and installed via their official installers (bun.sh, hermes-agent.nousresearch.com)
+- **Debian/Fedora**: zed installer + Microsoft's apt/dnf repo for vscode; `common` name maps apply (`fd`→`fd-find`, `just`→`rust-just`); `bun`, `hermes-agent`, and `herdr` skipped from apt/dnf (no Debian/Ubuntu or Fedora package) and installed via their official installers (bun.sh, hermes-agent.nousresearch.com, herdr.dev)
 
 Editors: nvim (NvChad on lazy.nvim), zed, vscode.
 
@@ -184,7 +184,13 @@ lives on `Alt` instead. Kitty `Cmd+T` and the like stay untouched.
 | | `Alt+-` `Alt+=` | resize smarter ∓/±50 |
 
 Shared everywhere — tmux (`Ctrl-a` prefix, `prefix+I` installs plugins,
-`Ctrl-h/j/k/l` seamlessly moves vim↔tmux via vim-tmux-navigator); nvim
+`Ctrl-h/j/k/l` seamlessly moves vim↔tmux via vim-tmux-navigator); herdr
+(coding-agent multiplexer, `Ctrl-s` prefix, `prefix+|`/`prefix+\` splits,
+tmux-style keys; bare `Ctrl-h/j/k/l` moves pane focus with the same
+nvim-first seam — `nav.sh` forwards the chord to nvim when nvim is the
+focused pane, nvim hands it back via `herdr pane focus` only when it has no
+window that way; in the space picker (`prefix+w`) `j`/`k` move between
+spaces like tmux's vi mode-keys; config `herdr/.config/herdr/config.toml`); nvim
 (`Space` leader, `;` cmdline, `jk` escape, dashboard `ff`/`fo`/`fw`/`ma`/
 `th`/`ch`, `Space+z` zen); shell (vi mode, `Ctrl+R` atuin, `z`/`zi`
 zoxide, fzf+eza+bat+ripgrep); Neru pointer (mac: `Cmd+Shift+Space` hints,
@@ -211,7 +217,7 @@ Karabiner, Fn-as-F-keys, fast repeat, substitutions off).
 ├── docs/                   # design docs, specs, handoffs, M5-RUNBOOK.md
 ├── dog/ utility/           # competitive-programming templates (not stowed)
 ├── fonts/ skills/          # fonts symlinked, agent skill submodules
-└── zsh/ tmux/ nvim/ kitty/ alacritty/ ideavim/ opencode/ xxh/ git/ zed/ yazi/   # stowed everywhere
+└── zsh/ tmux/ herdr/ nvim/ kitty/ alacritty/ ideavim/ opencode/ xxh/ git/ zed/ yazi/   # stowed everywhere
 ```
 
 Runbook: `docs/M5-RUNBOOK.md`. Execution order + adapter pattern:
@@ -223,7 +229,7 @@ Runbook: `docs/M5-RUNBOOK.md`. Execution order + adapter pattern:
 * shell: zsh — vim style
 * shell styling: manual (powerlevel10k)
 * terminal emulator: kitty (mac), kitty/alacritty (linux)
-* terminal multiplexer: tmux (`Ctrl-a` prefix)
+* terminal multiplexer: tmux (`Ctrl-a` prefix) + herdr (`Ctrl-s` prefix, coding agents)
 * window management: Hyprland (linux) / AeroSpace (mac)
 * keyboard remap: Karabiner-Elements (mac)
 * mouseless pointer: Neru (mac)

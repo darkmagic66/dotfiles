@@ -31,6 +31,7 @@ run_debian_install() {
   # on Debian/Ubuntu (the binary is still `just`). `bun` has no Debian/Ubuntu
   # package at all — it is skipped here and installed from the official
   # installer below. `hermes-agent` likewise has no Debian/Ubuntu package.
+  # `herdr` likewise has no Debian/Ubuntu package.
   # All other common names are valid apt package names as-is.
   local group group_names name
   group_names="$(manifest_packages common)" \
@@ -41,6 +42,7 @@ run_debian_install() {
     [ "$name" = "just" ] && name="rust-just"
     [ "$name" = "bun" ] && continue
     [ "$name" = "hermes-agent" ] && continue
+    [ "$name" = "herdr" ] && continue
     names+="${names:+ }${name}"
   done
   # Debian-specific base deps (kept hardcoded, spec G2)
@@ -114,6 +116,14 @@ run_debian_install() {
   elif ! command -v hermes >/dev/null 2>&1; then
     echo "Installing hermes-agent..."
     curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+  fi
+
+  # --- herdr (no Debian/Ubuntu package; official installer → ~/.local/bin) -----
+  if (( dry_run )); then
+    log "[dry-run] herdr (only when 'herdr' missing): curl -fsSL https://herdr.dev/install.sh | sh   (installs to ~/.local/bin)"
+  elif ! command -v herdr >/dev/null 2>&1; then
+    echo "Installing herdr..."
+    curl -fsSL https://herdr.dev/install.sh | sh
   fi
 
   # --- Zed (official installer; not in Debian repos; ~/.local/bin/zed) --------
