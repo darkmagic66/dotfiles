@@ -13,10 +13,55 @@ map("i", "jk", "<ESC>", { noremap = true })
 
 map("n", "<Esc>", "<cmd>noh<CR>", { desc = "General Clear highlights" })
 
-map("n", "<C-h>", "<cmd> TmuxNavigateLeft<CR>")
-map("n", "<C-l>", "<cmd> TmuxNavigateRight<CR>")
-map("n", "<C-j>", "<cmd> TmuxNavigateDown<CR>")
-map("n", "<C-k>", "<cmd> TmuxNavigateUp<CR>")
+-- Multiplexer-aware pane navigation: vim-tmux-navigator semantics extended to
+-- herdr. The nvim window wins when one exists in that direction; the chord only
+-- reaches the multiplexer when nvim cannot move. tmux keeps going through the
+-- vim-tmux-navigator commands; herdr goes through its CLI ($HERDR_PANE_ID is
+-- exported inside herdr panes). The herdr side mirrors this — its config
+-- forwards Ctrl-h/j/k/l to nvim whenever nvim is the focused pane.
+local function mux_focus(herdr_dir, tmux_dir)
+  if vim.env.HERDR_PANE_ID then
+    vim.fn.jobstart { "herdr", "pane", "focus", "--direction", herdr_dir, "--pane", vim.env.HERDR_PANE_ID }
+  else
+    vim.cmd("TmuxNavigate" .. tmux_dir)
+  end
+end
+
+local function mux_navigate(wincmd, herdr_dir, tmux_dir)
+  local win = vim.api.nvim_get_current_win()
+  vim.cmd("wincmd " .. wincmd)
+  if vim.api.nvim_get_current_win() == win then
+    mux_focus(herdr_dir, tmux_dir)
+  end
+end
+
+map("n", "<C-h>", function()
+  mux_navigate("h", "left", "Left")
+end, { desc = "Navigate left (nvim window, then tmux/herdr pane)" })
+map("n", "<C-j>", function()
+  mux_navigate("j", "down", "Down")
+end, { desc = "Navigate down (nvim window, then tmux/herdr pane)" })
+map("n", "<C-k>", function()
+  mux_navigate("k", "up", "Up")
+end, { desc = "Navigate up (nvim window, then tmux/herdr pane)" })
+map("n", "<C-l>", function()
+  mux_navigate("l", "right", "Right")
+end, { desc = "Navigate right (nvim window, then tmux/herdr pane)" })
+
+-- Terminal mode has no nvim windows to move between — straight to the
+-- multiplexer (replaces the vim-tmux-navigator terminal defaults).
+map("t", "<C-h>", function()
+  mux_focus("left", "Left")
+end, { desc = "Focus tmux/herdr pane left" })
+map("t", "<C-j>", function()
+  mux_focus("down", "Down")
+end, { desc = "Focus tmux/herdr pane down" })
+map("t", "<C-k>", function()
+  mux_focus("up", "Up")
+end, { desc = "Focus tmux/herdr pane up" })
+map("t", "<C-l>", function()
+  mux_focus("right", "Right")
+end, { desc = "Focus tmux/herdr pane right" })
 
 map("n", "H", function()
   require("nvchad.tabufline").prev()

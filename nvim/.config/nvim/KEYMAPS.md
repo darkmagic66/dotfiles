@@ -43,10 +43,10 @@ search, not runtime attribution.
 | `;` | CMD enter command mode | repo |
 | `<C-Bslash>` | :<C-U>TmuxNavigatePrevious<CR> | default |
 | `<C-C>` | general copy whole file | default |
-| `<C-H>` | <Cmd> TmuxNavigateLeft<CR> | repo |
-| `<C-J>` | <Cmd> TmuxNavigateDown<CR> | repo |
-| `<C-K>` | <Cmd> TmuxNavigateUp<CR> | repo |
-| `<C-L>` | <Cmd> TmuxNavigateRight<CR> | repo |
+| `<C-H>` | Navigate left (nvim window, then tmux/herdr pane) | repo |
+| `<C-J>` | Navigate down (nvim window, then tmux/herdr pane) | repo |
+| `<C-K>` | Navigate up (nvim window, then tmux/herdr pane) | repo |
+| `<C-L>` | Navigate right (nvim window, then tmux/herdr pane) | repo |
 | `<C-N>` | nvimtree toggle window | default |
 | `<C-S>` | general save file | default |
 | `<C-W><C-D>` | Show diagnostics under the cursor | default |
@@ -188,10 +188,10 @@ search, not runtime attribution.
 
 | Key | Action | Source |
 |---|---|---|
-| `<C-H>` | IsFZF() ? "\<C-H>" : "\<C-W>:\<C-U> TmuxNavigateLeft\<CR>" | default |
-| `<C-J>` | IsFZF() ? "\<NL>" : "\<C-W>:\<C-U> TmuxNavigateDown\<CR>" | default |
-| `<C-K>` | IsFZF() ? "\<C-K>" : "\<C-W>:\<C-U> TmuxNavigateUp\<CR>" | default |
-| `<C-L>` | IsFZF() ? "\<C-L>" : "\<C-W>:\<C-U> TmuxNavigateRight\<CR>" | default |
+| `<C-H>` | Focus tmux/herdr pane left | repo |
+| `<C-J>` | Focus tmux/herdr pane down | repo |
+| `<C-K>` | Focus tmux/herdr pane up | repo |
+| `<C-L>` | Focus tmux/herdr pane right | repo |
 | `<C-X>` | terminal escape terminal mode | default |
 | `<M-h>` | terminal toggleable horizontal term | default |
 | `<M-i>` | terminal toggle floating term | default |
@@ -226,12 +226,15 @@ search, not runtime attribution.
 
 - **`<C-h/j/k/l>` are overloaded by mode.** Insert = cursor motion, and
   `<C-j>`/`<C-k>` also drive completion selection while the menu is open.
-  Normal and terminal = tmux pane navigation. Consequence: `<C-h>` no longer
+  Normal and terminal = tmux/herdr pane navigation. Consequence: `<C-h>` no longer
   backspaces in insert mode (use `<BS>`).
-- **Normal-mode `<C-h>`/`<C-l>` are tmux navigation**, so they replace NvChad's
-  `<C-w>h` / `<C-w>l` window maps. Splits still work: `TmuxNavigate*` moves to an
-  nvim window when one exists in that direction and only forwards to tmux when
-  there is none.
+- **Normal-mode `<C-h>`/`<C-l>` are multiplexer navigation**, so they replace
+  NvChad's `<C-w>h` / `<C-w>l` window maps. Splits still work: the mappings move
+  to an nvim window when one exists in that direction and only forward to the
+  multiplexer when there is none — tmux through `TmuxNavigate*`, herdr through
+  `herdr pane focus --direction …` (`$HERDR_PANE_ID`). herdr's config mirrors
+  this: its `nav.sh` forwards the bare chord to nvim whenever nvim is the
+  focused pane, so the two sides agree on who owns the key.
 - **`<C-j>`/`<C-k>` select completions** because cmp replaces NvChad's cursor
   maps on `InsertEnter` and keeps the old maps as the fallback
   (`cmp.core:prepare` → `keymap.listen`). With the menu closed they fall through
