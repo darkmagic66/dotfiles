@@ -12,6 +12,8 @@ local servers = {
   "pyright",
   "gopls",
   "jdtls",
+  "dbml_ls",
+  "rust_analyzer",
 }
 
 -- lsps with default config (inherits * defaults from NvChad)
@@ -54,6 +56,16 @@ end
 gate_on_native_ts("tsc", true)
 gate_on_native_ts("ts_ls", false)
 
+-- dbml: diagnostics only. The server validates .dbml syntax and reports errors;
+-- it has no completion, hover or navigation. Installed with `npm install -g
+-- dbml-lsp` rather than mason, whose registry has no package for it.
+-- The .dbml filetype is registered in options.lua.
+vim.lsp.config("dbml_ls", {
+  cmd = { "dbml-lsp", "--stdio" },
+  filetypes = { "dbml" },
+  root_markers = { ".git" },
+})
+
 -- python: restrict to python filetype
 vim.lsp.config("pyright", {
   filetypes = { "python" },
@@ -71,6 +83,21 @@ vim.lsp.config("gopls", {
       analyses = {
         unusedparams = true,
       },
+    },
+  },
+})
+
+-- rust: rust-analyzer from mason. Clippy ships with the toolchain, so checks run
+-- through clippy instead of `cargo check`. rustfmt also ships with the toolchain;
+-- <leader>fm goes through conform to the LSP, which runs rustfmt itself.
+vim.lsp.config("rust_analyzer", {
+  filetypes = { "rust" },
+  root_markers = { "Cargo.toml", ".git" },
+  settings = {
+    ["rust-analyzer"] = {
+      cargo = { allFeatures = true },
+      check = { command = "clippy" },
+      procMacro = { enable = true },
     },
   },
 })
@@ -148,12 +175,12 @@ vim.lsp.config("jdtls", {
 -- enable all configured servers
 vim.lsp.enable(servers)
 
--- Neovim keeps inlay hints off by default; turn them on for Java only, since
--- jdtls is the engine that reports them (see java.inlayHints above).
+-- Neovim keeps inlay hints off by default; turn them on for the servers that
+-- actually report them (see java.inlayHints and rust-analyzer's defaults).
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
-    if client and client.name == "jdtls" then
+    if client and (client.name == "jdtls" or client.name == "rust_analyzer") then
       vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
     end
   end,

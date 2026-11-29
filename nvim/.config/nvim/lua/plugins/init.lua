@@ -51,6 +51,8 @@ return {
         "pyright",
         -- go
         "gopls",
+        -- rust
+        "rust_analyzer",
         -- c-family
         "clangd",
         -- java
@@ -105,6 +107,7 @@ return {
         "go",
         "java",
         "cpp",
+        "rust",
         "html",
         "css",
         "javascript",

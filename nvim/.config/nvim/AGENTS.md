@@ -122,6 +122,43 @@ If a project gets no client at all, check that `node_modules/.bin/tsc` is
 executable and that a package-manager lockfile marks the project root (that is
 what upstream's root detection keys on).
 
+## Rust
+
+`rust-analyzer` comes from mason (`mason-lspconfig` `ensure_installed =
+"rust_analyzer"`), so NvChad's `mason/bin` PATH prepend makes the mason copy win
+over the rustup shim in `~/.cargo/bin`.
+
+Settings in `configs/lspconfig.lua` use clippy for checks (`check.command =
+"clippy"`), enable all cargo features and proc macros. Formatting needs no extra
+tool: conform has no Rust formatter configured, so `<leader>fm` falls back to the
+LSP, and rust-analyzer runs the toolchain's rustfmt. Inlay hints are enabled on
+`LspAttach` for `rust_analyzer` alongside `jdtls`.
+
+The `rust` treesitter parser is in the install list. If a parser download fails
+mid-extract, rerun `:TSInstall rust`; it succeeded on retry after a transient
+`tar: Failed to open` error.
+
+Not wired: `codelldb` (mason has it) and Rust DAP launch configs, so debugging is
+not set up — `configs/dap.lua` only defines Java and the static Java attach.
+
+## Non-mason language servers
+
+`dbml_ls` is not in the mason registry, so it is installed outside it:
+
+```sh
+npm install -g dbml-lsp     # lands in the mise node bin dir, which is on PATH
+```
+
+It is **diagnostics only** — syntax validation for `.dbml`, no completion,
+hover or navigation. Config lives in `configs/lspconfig.lua`; the `dbml`
+filetype is registered with `vim.filetype.add` in `options.lua` because Neovim
+has no built-in detection for the extension. There is no treesitter parser for
+DBML either, so buffer text is unhighlighted.
+
+Nothing in this repo installs it, so a fresh machine needs that npm command
+repeated. Its dependency `@dbml/core` is pinned at 6.4.0 by the package while
+current is 11.x, so recheck behaviour before relying on newer DBML syntax.
+
 ## Known gaps (verified, not yet fixed)
 
 - `none-ls.nvim` is gated `ft = { "python", "go" }` in `lua/plugins/init.lua`,
