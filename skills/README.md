@@ -13,11 +13,15 @@ skills/
 ├── caveman/               (submodule: juliusbrussee/caveman)
 ├── skill-tissue-skills/   (submodule: skill-tissue/skills — cvmn)
 ├── understand-anything/   (submodule: Egonex-AI/Understand-Anything — understand, understand-dashboard, etc.)
-├── karpathy-guidelines/   (plain folder, your single SKILL.md)
-├── explaining-concepts/   (plain folder, your single SKILL.md)
-├── backseat/              (plain folder, your edited copy of skill-tissue's backseat)
-├── write-type-safe-typescript/ (plain folder, your single SKILL.md)
-├── review-ubiquitous-language/ (plain folder, your single SKILL.md)
+├── custom-personal-skill/ (plain folders you wrote or edited — globbed, installed automatically)
+│   ├── backseat/
+│   ├── explaining-concepts/
+│   ├── karpathy-guidelines/
+│   ├── mental-sweat/
+│   ├── real-workout/
+│   ├── review-ubiquitous-language/
+│   ├── write-type-safe-typescript/
+│   └── writing-process-reports/
 ├── frontend-design/       (plain folder, vendored from anthropics/skills, Apache 2.0)
 ├── mcp-builder/           (plain folder, vendored from anthropics/skills, adapted for OpenCode)
 └── skill-creator/         (plain folder, vendored from anthropics/skills, adapted for OpenCode)
@@ -92,11 +96,11 @@ git commit -m "add <name> skill submodule"
 
 ## Add a custom skill you wrote
 
-1. Create the folder + SKILL.md:
+1. Create the folder + SKILL.md under `custom-personal-skill/`:
 
 ```bash
-mkdir -p ~/dotfiles/skills/<my-skill>
-$EDITOR ~/dotfiles/skills/<my-skill>/SKILL.md
+mkdir -p ~/dotfiles/skills/custom-personal-skill/<my-skill>
+$EDITOR ~/dotfiles/skills/custom-personal-skill/<my-skill>/SKILL.md
 ```
 
 2. SKILL.md must start with YAML frontmatter:
@@ -112,9 +116,12 @@ Rules for `name`:
 - 1-64 chars, lowercase alphanumeric + single hyphens
 - Must match the folder name
 
-3. Add `<my-skill>` to `CUSTOM_SKILLS` array in `script/setup_skills.sh`
+3. Rerun `setup_skills.sh` — the folder is discovered by glob, so there is
+   nothing to add to the script. Commit and push.
 
-4. Rerun `setup_skills.sh`, commit, push.
+To vendor a skill from upstream and adapt it, put it at `skills/<name>/` and add
+`<name>` to `ADAPTED_SKILLS` in `script/setup_skills.sh` so a rename fails loudly
+instead of silently dropping it.
 
 ## Add a new agent to symlink to
 

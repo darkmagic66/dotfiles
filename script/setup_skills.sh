@@ -45,8 +45,14 @@ CavEMAN_SKILLS=(all)                     # juliusbrussee/caveman — take all (c
 SKILL_TISSUE_SKILLS=(cvmn)               # skill-tissue/skills — cvmn only (backseat is a custom copy below)
 
 # Plain folders (always installed, no submodule)
-# Plain folders (always installed, no submodule)
-CUSTOM_SKILLS=(karpathy-guidelines writing-process-reports explaining-concepts review-ubiquitous-language backseat write-type-safe-typescript frontend-design mcp-builder skill-creator)
+
+# Written by you, no upstream — globbed, so adding or moving one needs no edit here.
+CUSTOM_SKILLS_DIR="$SKILLS_DIR/custom-personal-skill"
+
+# Vendored from upstream and adapted — provenance lives in each folder
+# (LICENSE.txt / OPENCODE-PORT.md). Listed explicitly so a moved or renamed
+# one fails loudly instead of silently dropping out of every agent.
+ADAPTED_SKILLS=(frontend-design mcp-builder skill-creator)
 
 # --- Agent skill discovery dirs --------------------------------------------
 # Edit this list to add/remove agents. Each agent will get symlinks to every skill.
@@ -153,8 +159,17 @@ expand_source_deep() {
 }
 expand_source_deep "$SKILLS_DIR/understand-anything/understand-anything-plugin"
 
-# Custom (plain folder) skills
-for name in "${CUSTOM_SKILLS[@]}"; do
+# Custom skills written by you — auto-discovered from the folder.
+if [[ -d "$CUSTOM_SKILLS_DIR" ]]; then
+  for skill_dir in "$CUSTOM_SKILLS_DIR"/*/; do
+    [[ -f "$skill_dir/SKILL.md" ]] && SKILL_PATHS+=("$skill_dir")
+  done
+else
+  echo "  warning: $CUSTOM_SKILLS_DIR not found, skipping"
+fi
+
+# Adapted from upstream — explicit list.
+for name in "${ADAPTED_SKILLS[@]}"; do
   local_dir="$SKILLS_DIR/$name"
   if [[ -d "$local_dir" && -f "$local_dir/SKILL.md" ]]; then
     SKILL_PATHS+=("$local_dir/")
