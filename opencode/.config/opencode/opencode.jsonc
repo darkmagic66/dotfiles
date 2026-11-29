@@ -10,7 +10,8 @@
           "mcp",
           "--connect",
           "7979"
-        ]
+        ],
+        "disabled": true
       },
       "vectorcraft": {
         "type": "local",
@@ -19,7 +20,8 @@
           "mcp",
           "--connect",
           "127.0.0.1:7980"
-        ]
+        ],
+        "disabled": true
       },
       "photocraft": {
         "type": "local",
@@ -30,7 +32,8 @@
           "127.0.0.1:7981",
           "--control-token-file",
           "/Users/yuki/.config/photocraft/control.token"
-        ]
+        ],
+        "disabled": true
       },
       "gimp": {
         "type": "local",
@@ -40,7 +43,8 @@
           "--directory",
           "/Users/yuki/src/gimp-mcp",
           "gimp_mcp_server.py"
-        ]
+        ],
+        "disabled": true
       }
     }
   },

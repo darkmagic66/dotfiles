@@ -10,7 +10,10 @@ open raycast: command + space (option + space)
 clipboard history: caplock + command + v
 
 ## neru (access element through keyboard)
-start neru: command + shift + space
+hint jump: 
+    cmd + shift + space
+scroll: 
+    cmd + shift + s -> h,j,k,l
 
 ## zoxide
 z: change direcotry (cd)
