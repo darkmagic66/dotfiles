@@ -1,14 +1,177 @@
 {
-  // NvChad-style Zed settings. Vim ex commands work natively:
-  // :w :q :bd :vs :sp :E (project panel) :te (terminal) :cl (diagnostics)
+  "$schema": "zed://schemas/settings",
+  "theme": {
+    "mode": "dark",
+    "dark": "NvChad vscode_dark",
+    "light": "NvChad vscode_dark"
+  },
   "base_keymap": "Zed",
   "vim_mode": true,
+  "ui_font_family": ".SystemUIFont",
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_line_height": { "custom": 1.4 },
   "relative_line_numbers": "enabled",
   "cursor_blink": false,
+  "current_line_highlight": "gutter",
   "vertical_scroll_margin": 5,
   "scroll_beyond_last_line": "off",
-  "buffer_font_family": "SFMono Nerd Font",
+  "scrollbar": { "show": "never" },
+  "tab_size": 4,
+  "hard_tabs": false,
+  "soft_wrap": "none",
+  "format_on_save": "off",
+  "autosave": "off",
+  "use_auto_surround": true,
+  "edit_predictions": {
+    "provider": "none"
+  },
   "vim": {
+    "use_system_clipboard": "always",
     "toggle_relative_line_numbers": true
+  },
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 400
+  },
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false
+  },
+  "toolbar": {
+    "breadcrumbs": true,
+    "quick_actions": false
+  },
+  "project_panel": {
+    "dock": "left",
+    "default_width": 240,
+    "starts_open": false,
+    "auto_fold_dirs": false,
+    "indent_guides": { "show": "always" }
+  },
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font"
+  },
+  "auto_install_extensions": {
+    "html": true,
+    "java": true,
+    "dbml": true,
+    "angular": true
+  },
+  "languages": {
+    "Markdown": {
+      "soft_wrap": "bounded",
+      "preferred_line_length": 80,
+      "format_on_save": "off"
+    },
+    "TypeScript": {
+      "language_servers": ["vtsls"],
+      "prettier": { "allowed": true },
+      "format_on_save": "off"
+    },
+    "TSX": {
+      "language_servers": ["vtsls"],
+      "prettier": { "allowed": true },
+      "format_on_save": "off"
+    },
+    "JavaScript": {
+      "language_servers": ["vtsls"],
+      "prettier": { "allowed": true },
+      "format_on_save": "off"
+    },
+    "HTML": {
+      "prettier": { "allowed": true },
+      "format_on_save": "off"
+    },
+    "Python": {
+      "tab_size": 4,
+      "language_servers": ["pyright", "ruff", "!basedpyright"],
+      "formatter": { "language_server": { "name": "ruff" } },
+      "format_on_save": "off"
+    },
+    "Go": {
+      "tab_size": 4,
+      "language_servers": ["gopls"],
+      "formatter": "language_server",
+      "format_on_save": "off"
+    },
+    "Rust": {
+      "tab_size": 4,
+      "language_servers": ["rust-analyzer"],
+      "formatter": "language_server",
+      "format_on_save": "off",
+      "inlay_hints": { "enabled": true }
+    },
+    "Java": {
+      "tab_size": 4,
+      "formatter": "language_server",
+      "format_on_save": "off",
+      "inlay_hints": { "enabled": true }
+    }
+  },
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "completeUnimported": true,
+        "usePlaceholders": true,
+        "analyses": {
+          "unusedparams": true
+        },
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "compositeLiteralTypes": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        }
+      }
+    },
+    "rust-analyzer": {
+      "initialization_options": {
+        "cargo": { "allFeatures": true },
+        "check": { "command": "clippy" },
+        "procMacro": { "enable": true }
+      }
+    },
+    "jdtls": {
+      "settings": {
+        "lombok_support": true,
+        "initialization_options": {
+          "settings": {
+            "java": {
+              "configuration": {
+                "updateBuildConfiguration": "automatic"
+              },
+              "import": {
+                "gradle": { "enabled": true },
+                "maven": { "enabled": true }
+              },
+              "signatureHelp": { "enabled": true },
+              "inlayHints": {
+                "parameterNames": { "enabled": "literals" }
+              },
+              "completion": {
+                "favoriteStaticMembers": [
+                  "org.junit.jupiter.api.Assertions.*",
+                  "org.junit.jupiter.api.Assumptions.*",
+                  "java.util.Objects.requireNonNull"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "command_aliases": {
+    "W": "w",
+    "Wq": "wq",
+    "Q": "q",
+    "crp": "workspace::CopyRelativePath",
+    "cpp": "workspace::CopyPath",
+    "diffs": "git::Diff",
+    "zlog": "zed::OpenLog"
   }
 }

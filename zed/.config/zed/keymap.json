@@ -1,23 +1,72 @@
 [
-  // NvChad muscle memory. Zed vim already covers the rest natively:
-  // gd/gD/gy/gI (goto), cd (rename), g. (code actions), gA (references),
-  // ]d/[d (diagnostics), gc/gcc (comment), ys/cs/ds (surround), :w :q :bd.
+  // NvChad's insert-mode escape.
   {
     "context": "vim_mode == insert",
     "bindings": {
-      // NvChad `jk` escape (cf. mappings.lua, .ideavimrc)
       "j k": "vim::NormalBefore"
     }
   },
+  // NvChad leader is Space. Zed's native Vim mode already provides the
+  // matching LSP, comment, surround, diagnostic, and ex-command bindings.
   {
-    "context": "VimControl && !menu",
+    "context": "vim_mode == normal && !menu",
     "bindings": {
+      ";": ["workspace::SendKeystrokes", ":"],
       "space f f": "file_finder::Toggle",
+      "space f a": ["file_finder::Toggle", { "include_ignored": true }],
+      "space f o": ["file_finder::Toggle", { "separate_history": true }],
+      "space f b": "tab_switcher::Toggle",
       "space f w": "pane::DeploySearch",
+      "space f h": "zed::OpenDefaultKeymap",
+      "space f z": "buffer_search::Deploy",
+      "space m a": "editor::ViewBookmarks",
+      "space c m": "git::ViewCommit",
+      "space g t": "git_panel::ToggleFocus",
+      "space t h": "theme_selector::Toggle",
+      "space c h": "zed::OpenKeymap",
+      "space w K": "zed::OpenKeymap",
+      "space e": "project_panel::ToggleFocus",
+      "ctrl-n": "project_panel::ToggleFocus",
+      "space b": "workspace::NewFile",
+      "tab": "pane::ActivateNextItem",
+      "shift-tab": "pane::ActivatePreviousItem",
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+      "space x": "pane::CloseActiveItem",
+      "space d s": "diagnostics::Deploy",
+      "space f m": "editor::Format",
+      "space r n": "editor::ToggleRelativeLineNumbers",
+      "space t n": "editor::ToggleLineNumbers",
+      "space n": "workspace::CopyRelativePath",
+      "space m": "workspace::CopyPath",
+      "space o b": "workspace::OpenWithSystem",
+      "space g d": "git::Diff",
+      "space g D": "git::FileHistory",
+      "space d b": "editor::ToggleBreakpoint",
+      "space d u s": "debug_panel::ToggleFocus",
+      "space z": "workspace::ToggleCenteredLayout",
+      "space h": "workspace::NewCenterTerminal",
+      "space v": "workspace::NewCenterTerminal",
+      "space p t": "terminal_panel::Toggle",
+      "alt-h": "terminal_panel::Toggle",
+      "alt-i": "terminal_panel::Toggle",
+      "alt-v": "terminal_panel::Toggle",
+      "space /": "vim::PushToggleComments",
+      "space m t": "markdown::OpenPreviewToTheSide",
+      "space m T": "markdown::OpenPreview",
+      "space m s": "markdown::OpenPreviewToTheSide",
+      "space m p": "markdown::OpenPreview",
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "space f m": "editor::Format",
+      "space /": "vim::ToggleComments"
     }
   },
   {
