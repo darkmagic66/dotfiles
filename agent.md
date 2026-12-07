@@ -106,6 +106,9 @@ Steps:
 Stow packages and their gates:
 
 - Every platform: `zsh tmux herdr nvim kitty alacritty ideavim opencode xxh git zed yazi` (`git` = delta pager config at `~/.config/git/config`; machine-local identity stays in real `~/.gitconfig`)
+- Obsidian runs as its own `--no-folding` stow: `obsidian` mirrors the vault config at `note/yuki's note/.obsidian` (no-folding keeps `~/note` a real dir; `workspace.json` is deliberately untracked)
+- Obsidian vim mappings live in `note/yuki's note/.obsidian.vimrc` and mirror NvChad (Space leader, H/L tabs, `jk`, `;`, Ctrl-S, `<leader>` chords). They need the committed `obsidian-vimrc-support` plugin (0.10.2) under `.obsidian/plugins/`. New machines must disable Settings → Community plugins → Restricted mode once: that flag lives in Obsidian's localStorage, not in the vault, so stow cannot set it.
+- Sidebar focus/navigation comes from the committed `vim-sidebar` plugin: `Ctrl-h`/`Ctrl-l` focus left/right, `Ctrl-j` returns to the editor, `<Space>r` toggles the right sidebar, `<Space>E` focuses the file explorer. Inside a focused sidebar tree, `j`/`k` move, `h`/`l` collapse/expand, `o` opens. It also blocks Thai ่/า (physical J/K) from reaching Vim in insert mode, so `jk` only triggers on English keys.
 - Linux only (`stow -d linux`, skipped on macOS): `hypr waybar gtk qt fontconfig`
 - Mac only (`stow -d mac`, skipped on Linux): `aerospace karabiner neru`
 - `roles/<role>/` follows the resolved machine role.
@@ -217,7 +220,7 @@ Karabiner, Fn-as-F-keys, fast repeat, substitutions off).
 ├── docs/                   # design docs, specs, handoffs, M5-RUNBOOK.md
 ├── dog/ utility/           # competitive-programming templates (not stowed)
 ├── fonts/ skills/          # fonts symlinked, agent skill submodules
-└── zsh/ tmux/ herdr/ nvim/ kitty/ alacritty/ ideavim/ opencode/ xxh/ git/ zed/ yazi/   # stowed everywhere
+└── zsh/ tmux/ herdr/ nvim/ kitty/ alacritty/ ideavim/ opencode/ xxh/ git/ zed/ yazi/ obsidian/   # stowed everywhere
 ```
 
 Runbook: `docs/M5-RUNBOOK.md`. Execution order + adapter pattern:

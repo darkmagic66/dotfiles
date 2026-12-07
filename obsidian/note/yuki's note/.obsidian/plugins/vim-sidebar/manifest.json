@@ -1,0 +1,9 @@
+{
+  "id": "vim-sidebar",
+  "name": "Vim Sidebar",
+  "version": "0.2.0",
+  "minAppVersion": "1.5.0",
+  "description": "Focus sidebars, h/j/k/l/o in sidebar trees, and Thai-safe insert keys.",
+  "author": "yuki",
+  "isDesktopOnly": true
+}

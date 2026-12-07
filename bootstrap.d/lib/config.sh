@@ -59,6 +59,10 @@ fi
   echo "==================================="
   # Common packages: stowed on every platform
   stow -t "$HOME" ${STOW_DRY[@]+"${STOW_DRY[@]}"} zsh tmux herdr nvim kitty alacritty ideavim opencode xxh git zed yazi
+  # Obsidian is vault-scoped, so its package mirrors a $HOME-relative vault
+  # path. --no-folding keeps ~/note a real dir: folding would symlink the
+  # whole notes tree into the repo and write new notes as untracked files.
+  stow -t "$HOME" ${STOW_DRY[@]+"${STOW_DRY[@]}"} --no-folding obsidian
   # Linux/Wayland-only packages; mac skips them
   if [ "$DISTRO" != "mac" ]; then
     stow -t "$HOME" ${STOW_DRY[@]+"${STOW_DRY[@]}"} -d linux hypr waybar gtk qt fontconfig
