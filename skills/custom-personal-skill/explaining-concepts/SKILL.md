@@ -1,10 +1,12 @@
 ---
 name: explaining-concepts
-description: Use when the user asks what a tool, design pattern, library, language feature, or technical concept is for, when to use it, how it differs from another, or which one to pick — e.g. "what is the strategy pattern for", "makefile vs shell script", "should I use X or Y", "explain X".
+description: Manual-only. Activate only when the user explicitly names this skill — "/explaining-concepts", "explaining-concepts skill", or "explain concept mode". Never auto-trigger on ordinary questions like "what is X", "X vs Y", or "should I use X or Y"; answer those normally unless the skill is named.
 license: MIT
 ---
 
 # Explaining Concepts
+
+**Manual activation only.** This skill never fires on its own. Load it only when the user explicitly names it ("/explaining-concepts", "use the explaining-concepts skill", "explain concept mode"). A bare "what is X?", "X vs Y", or "should I use X?" is a normal question — answer it without this skill.
 
 Explanations answer a decision, not survey features. The reader wants to know: what problem the thing solves, when to reach for it, and when to reach for something else.
 
