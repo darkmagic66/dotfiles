@@ -48,9 +48,6 @@
       "space h": "workspace::NewCenterTerminal",
       "space v": "workspace::NewCenterTerminal",
       "space p t": "terminal_panel::Toggle",
-      "alt-h": "terminal_panel::Toggle",
-      "alt-i": "terminal_panel::Toggle",
-      "alt-v": "terminal_panel::Toggle",
       "space /": "vim::PushToggleComments",
       "space m t": "markdown::OpenPreviewToTheSide",
       "space m T": "markdown::OpenPreview",
@@ -60,6 +57,39 @@
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+  // Terminal panel toggles must work from anywhere: the editor-only
+  // `vim_mode == normal` context disappears once the terminal (or a panel) has
+  // focus, which made them one-way. `Workspace` also matches inside `Terminal`.
+  {
+    "context": "Workspace && !menu",
+    "bindings": {
+      "alt-h": "terminal_panel::Toggle",
+      "alt-i": "terminal_panel::Toggle",
+      "alt-v": "terminal_panel::Toggle"
+    }
+  },
+  // NvChad's <C-n> also closes the tree from inside it. The normal-mode
+  // binding is inactive while the project panel holds focus.
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "ctrl-n": "project_panel::ToggleFocus"
+    }
+  },
+  // NvChad/nvim-cmp completion keys. Zed's default `tab` inside the
+  // completion menu is `editor::ComposeCompletion` (accepts the item), so
+  // override it to select the next suggestion instead. `ctrl-e` aborts.
+  {
+    "context": "Editor && showing_completions",
+    "bindings": {
+      "tab": "menu::SelectNext",
+      "shift-tab": "menu::SelectPrevious",
+      "cmd-j": "menu::SelectNext",
+      "cmd-k": "menu::SelectPrevious",
+      "enter": "editor::ConfirmCompletion",
+      "ctrl-e": "menu::Cancel"
     }
   },
   {

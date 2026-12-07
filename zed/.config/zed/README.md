@@ -4,6 +4,8 @@ This configuration mirrors the practical parts of `~/.config/nvim` while using
 Zed's native Vim mode, language servers, panels, and debugger. It intentionally
 has no dependency on Neovim, Mason, or NvChad plugin paths.
 
+For a compact printable reference, see [`CHEATSHEET.md`](CHEATSHEET.md).
+
 ## Editor and theme
 
 - Local `NvChad vscode_dark` theme based on `nvim/lua/chadrc.lua` and Base46's
@@ -35,7 +37,7 @@ Leader is **Space**. Zed's Vim mode already covers the shared NvChad defaults:
 | `Space g t` | Git panel |
 | `Space t h` | Theme selector |
 | `Space c h` / `Space w K` | Keymap editor |
-| `Space e` / `Ctrl-n` | Toggle project panel |
+| `Space e` / `Ctrl-n` | Toggle project panel (`Ctrl-n` also closes it from inside) |
 | `Space b` | New file |
 | `Tab` / `Shift-Tab` | Next/previous buffer |
 | `H` / `L` | Previous/next buffer |
@@ -52,12 +54,15 @@ Leader is **Space**. Zed's Vim mode already covers the shared NvChad defaults:
 | `Space d u s` | Debugger panel |
 | `Space z` | Toggle centered layout |
 | `Space h` / `Space v` | New center terminal |
-| `Space p t` / `Alt-h` / `Alt-i` / `Alt-v` | Toggle terminal panel |
+| `Space p t` / `Alt-h` / `Alt-i` / `Alt-v` | Toggle terminal panel (Alt keys work from anywhere) |
 | `Space /` | Toggle comment(s) |
 | `Space m t` / `Space m s` | Markdown preview to the side |
 | `Space m T` / `Space m p` | Markdown preview |
 | `Ctrl-h/j/k/l` | Focus pane left/down/up/right |
 | `j k` in insert mode | Escape to normal mode |
+| `Ctrl-Space` | Trigger completion |
+| `Tab` / `Shift-Tab` / `Cmd-j` / `Cmd-k` | Next/previous completion suggestion |
+| `Enter` / `Ctrl-e` | Accept / cancel completion |
 
 NvChad's Telescope, NvDash, Diffview, Markview, DAP UI, and tmux/herdr integration
 do not have exact Zed equivalents. The table above uses the closest native Zed
@@ -74,7 +79,10 @@ everything else uses Zed's built-in language servers.
 The primary stack is configured as follows:
 
 - **Go:** gopls with unimported completions, placeholders, unused-parameter
-  analysis, and inlay hints.
+  analysis, and inlay hints. If Zed cannot see mise's Go bin directory, keep a
+  `~/.local/bin/gopls` symlink to
+  `~/.local/share/mise/installs/go/latest/bin/gopls`; Zed's PATH includes
+  `~/.local/bin`.
 - **Java:** the Java extension's jdtls with Lombok support, automatic Maven/Gradle
   import, signature help, parameter-name hints, and JUnit static-member completion.
 - **TypeScript/React/Angular:** vtsls for TypeScript, TSX, and JavaScript, with

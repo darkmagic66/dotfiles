@@ -42,6 +42,7 @@
     "breadcrumbs": true,
     "quick_actions": false
   },
+  "close_panel_on_toggle": true,
   "project_panel": {
     "dock": "left",
     "default_width": 240,
