@@ -14,6 +14,11 @@ export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export TMUX_PLUGIN_MANAGER_PATH=$XDG_CONFIG_HOME/tmux/plugins
 
+# --- opencode ---------------------------------------------------------------
+# Deep-research's web-search subagent needs Exa-backed websearch; without this
+# OpenCode only offers provided webfetch.
+export OPENCODE_ENABLE_EXA=1
+
 # --- PATH (idempotent, no duplicates) ---------------------------------------
 # Note: ~/go/bin and /usr/local/go/bin are added automatically by mise when go
 # is active, so they don't need to be listed here.

@@ -24,7 +24,8 @@ skills/
 │   └── writing-process-reports/
 ├── frontend-design/       (plain folder, vendored from anthropics/skills, Apache 2.0)
 ├── mcp-builder/           (plain folder, vendored from anthropics/skills, adapted for OpenCode)
-└── skill-creator/         (plain folder, vendored from anthropics/skills, adapted for OpenCode)
+├── skill-creator/         (plain folder, vendored from anthropics/skills, adapted for OpenCode)
+└── deep-research/         (plain folder, vendored from Weizhena/Deep-Research-skills, MIT, adapted — 5 skills; needs the web-search agent)
 ```
 
 ## Setup on a new machine

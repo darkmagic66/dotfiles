@@ -54,6 +54,11 @@ CUSTOM_SKILLS_DIR="$SKILLS_DIR/custom-personal-skill"
 # one fails loudly instead of silently dropping out of every agent.
 ADAPTED_SKILLS=(frontend-design mcp-builder skill-creator)
 
+# Vendored collections: one folder containing sibling skills, each installed
+# individually. deep-research's main skill was renamed from `research` to avoid
+# colliding with mattpocock's `research` (see its OPENCODE-PORT.md).
+SKILL_COLLECTIONS=(deep-research)
+
 # --- Agent skill discovery dirs --------------------------------------------
 # Edit this list to add/remove agents. Each agent will get symlinks to every skill.
 AGENT_SKILL_DIRS=(
@@ -175,6 +180,18 @@ for name in "${ADAPTED_SKILLS[@]}"; do
     SKILL_PATHS+=("$local_dir/")
   else
     echo "  warning: $local_dir not found or missing SKILL.md, skipping"
+  fi
+done
+
+# Vendored collections — every child folder holding a SKILL.md.
+for name in "${SKILL_COLLECTIONS[@]}"; do
+  coll_dir="$SKILLS_DIR/$name"
+  if [[ -d "$coll_dir" ]]; then
+    for skill_dir in "$coll_dir"/*/; do
+      [[ -f "$skill_dir/SKILL.md" ]] && SKILL_PATHS+=("$skill_dir")
+    done
+  else
+    echo "  warning: $coll_dir not found, skipping"
   fi
 done
 
