@@ -78,3 +78,11 @@ fi
     stow -t "$HOME" ${STOW_DRY[@]+"${STOW_DRY[@]}"} -d mac aerospace karabiner neru
   fi
 )
+
+# Obsidian plugins and .obsidian.vimrc are per-vault, so the stowed primary
+# vault is not enough: link the same config into every registered vault.
+OBS_ARGS=()
+if [ "${PKG_DRY_RUN:-0}" = "1" ]; then
+  OBS_ARGS=(--dry-run)
+fi
+"$DOTFILES_DIR/script/setup_obsidian.sh" ${OBS_ARGS[@]+"${OBS_ARGS[@]}"}
