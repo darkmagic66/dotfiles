@@ -109,6 +109,7 @@ Add when needed: `@tdd-bugfix` (force failing-test-first), `@blast-radius` (fear
 
 | You want | Type |
 |---|---|
+| Run a task end to end with one interview | `@yuki-mode` |
 | Stress-test the plan before coding | `@grilling` or `@grill-with-docs` |
 | Understand existing code first | `@how` / `@why` |
 | Know what a change might break | `@blast-radius` |
