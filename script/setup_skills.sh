@@ -47,8 +47,6 @@ MATTP0COCK_SKILLS=(
   engineering/domain-modeling
   engineering/prototype
   engineering/research
-  engineering/to-spec
-  engineering/to-tickets
   engineering/wizard
   # user-invoke
   productivity/grill-me
@@ -56,11 +54,9 @@ MATTP0COCK_SKILLS=(
   productivity/teach
   engineering/grill-with-docs
   engineering/implement
-  engineering/implement-spec
   engineering/wayfinder
   engineering/improve-codebase-architecture
   engineering/retro
-  engineering/setup-matt-pocock-skills
 )
 
 CavEMAN_SKILLS=(all)                     # juliusbrussee/caveman — take all (caveman, cavecrew, caveman-commit, etc.)

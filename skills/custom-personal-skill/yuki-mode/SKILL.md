@@ -37,7 +37,7 @@ Use your harness's skill mechanism: OpenCode loads a skill by ID with the `skill
 |---|---|
 | Unfamiliar code / unfamiliar rationale | `how`, `why` |
 | Ambiguous or risky ask | `grilling` or `grill-with-docs`, `blast-radius` |
-| Multi-step plan needed | `writing-plans` or `to-spec` → `to-tickets` |
+| Multi-step plan needed | `writing-plans` |
 | Huge, multi-session effort | `wayfinder` |
 | Interface / module shape unclear | `codebase-design`, `domain-modeling`, `architect` |
 | Design question needs a throwaway try | `prototype` |
