@@ -4,6 +4,14 @@ How the skill set runs a development task.
 
 **Legend:** `auto` = model-invoke, fires when relevant (eligible, not guaranteed) · `@name` = user-invoke, you type it · `{sub}` = background subagent.
 
+## Ownership: one owner per job
+
+- **Superpowers — the process backbone.** Brainstorm → plan → execute/orchestrate → worktrees → verify → finish → receive review. It does not own implementation discipline.
+- **Mattpocock — implementation discipline + design.** `tdd`, `diagnosing-bugs`, `code-review`, `codebase-design`, `domain-modeling`, `to-spec`/`to-tickets`, `research`, `wizard`.
+- **Pstack — quality/rigor.** `engineering-principles` auto, plus explicit commands: `how`/`why`, `unslop`, `correct`, `blast-radius`, `arena`/`swarm`, verification skills.
+- **Tstack — PR lifecycle.** Deferred; ship is manual for now.
+- `using-superpowers` (the "invoke a skill before ANY response" rule) is intentionally not installed: too noisy with this many skills.
+
 ```mermaid
 flowchart TD
   R[Request] --> Q{What kind?}

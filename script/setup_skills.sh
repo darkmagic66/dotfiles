@@ -17,9 +17,11 @@ SKILLS_DIR="$DOTFILES_DIR/skills"
 # Each entry: "<relative path under skills/>" — the folder containing SKILL.md.
 # Use "all" for a source to install every skill/<name>/ under that submodule.
 
-# obra/superpowers — the process base. Curated, not `all`: mattpocock owns TDD,
-# debugging, and diff review now, and finishing-a-development-branch is
-# superseded by the tstack PR skills when those land.
+# obra/superpowers — the process backbone: brainstorm, plan, execute,
+# orchestrate, isolate, verify, finish, receive review. It does not own
+# implementation discipline: mattpocock supplies tdd, diagnosing-bugs and
+# code-review (better references, no duplicate auto-triggers). The
+# skill-first meta rule (using-superpowers) stays out on purpose.
 SUPERPOWERS_SKILLS=(
   brainstorming
   writing-plans
@@ -29,6 +31,7 @@ SUPERPOWERS_SKILLS=(
   using-git-worktrees
   verification-before-completion
   receiving-code-review
+  finishing-a-development-branch
 )
 
 # mattpocock/skills — implementation + design owner. Auto-invoke ones first,
