@@ -5,6 +5,11 @@
 #   bash setup_skills.sh            # init submodules + create symlinks (idempotent)
 #   bash setup_skills.sh --update   # pull latest in submodules first, then re-symlink
 #
+# Env:
+#   SKIP_UNUSED_SUBMODULES=1        # clone only the sources this script selects
+#   SKIP_SUBMODULES=1               # skip submodule init entirely
+#   DOTFILES_DIR=/path/to/dotfiles  # default: ~/dotfiles
+#
 # Cross-OS: works on Linux, macOS, and Windows (Git Bash / WSL / Developer Mode required for symlinks).
 
 set -euo pipefail
@@ -114,8 +119,23 @@ if [[ "${1:-}" == "--update" ]]; then
 fi
 
 # --- Init submodules (idempotent) ------------------------------------------
-echo "Initializing skill submodules..."
-git -C "$DOTFILES_DIR" submodule update --init --recursive
+# Restricted/company networks: SKIP_UNUSED_SUBMODULES=1 initializes only the
+# sources this script selects (skips vercel-skills, agent-browser, luxor).
+# SKIP_SUBMODULES=1 skips submodule init entirely (already-cloned sources only).
+if [[ "${SKIP_SUBMODULES:-0}" == "1" ]]; then
+  echo "Skipping submodule init (SKIP_SUBMODULES=1)."
+elif [[ "${SKIP_UNUSED_SUBMODULES:-0}" == "1" ]]; then
+  echo "Initializing only the submodules this script selects..."
+  git -C "$DOTFILES_DIR" submodule update --init --recursive \
+    skills/superpowers \
+    skills/mattpocock-skills \
+    skills/caveman \
+    skills/skill-tissue-skills \
+    skills/understand-anything
+else
+  echo "Initializing skill submodules..."
+  git -C "$DOTFILES_DIR" submodule update --init --recursive
+fi
 
 # --- Collect skill paths to install ----------------------------------------
 declare -a SKILL_PATHS=()

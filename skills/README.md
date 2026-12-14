@@ -75,6 +75,23 @@ This inits the submodules and symlinks every selected skill into:
 - `~/.codex/skills/`
 - `~/.agents/skills/`
 
+It also links `copilot/agents/*.agent.md` into `~/.copilot/agents/`.
+
+### Company / restricted network
+
+`bootstrap ai` runs extra installers (graphify, ocr, pi, rtk); for skills only,
+run `script/setup_skills.sh` directly.
+
+- Clone over HTTPS if SSH is blocked:
+  `git clone https://github.com/darkmagic66/dotfiles.git ~/dotfiles`
+- Skip the unused submodules (vercel-skills, agent-browser, luxor):
+  `SKIP_UNUSED_SUBMODULES=1 bash ~/dotfiles/script/setup_skills.sh`
+- Skip submodule init entirely (sources already present):
+  `SKIP_SUBMODULES=1 bash ~/dotfiles/script/setup_skills.sh`
+
+Submodules are public HTTPS repos, so they need GitHub access but no SSH key.
+If a selected source is missing, the script warns and continues with the rest.
+
 ## Update skills to latest upstream
 
 ```bash
