@@ -1,78 +1,96 @@
 ---
 name: yuki-mode
-description: "Run one development task end to end from a single short interview, then execute autonomously: frame, plan, build, verify, review, report. Use for /yuki-mode, \"yuki mode\", \"dev mode\", \"take this end to end\", or \"build this without checking in\"."
+description: "Run one development task end to end: interview until the task and its test are unambiguous, then loop build -> prove -> fix until the agreed proof passes, loading whichever installed skills the work needs. Use for /yuki-mode, \"yuki mode\", \"dev mode\", \"take this end to end\", or \"build this without checking in\"."
 disable-model-invocation: true
 ---
 
 # Yuki Mode
 
-Yuki mode = one interview, then autonomy. The user is handing you the task; don't keep asking permission for reversible steps.
+Yuki mode = interview first, then an autonomous loop until it works. The user hands you the outcome; you clarify it completely, then execute.
 
-## The contract
+## Contract
 
-- Interview **once**, at the start, with the `question` tool. 3–5 questions maximum.
-- After that, decide reversible things yourself, say what you decided, and keep going.
-- Stop only for: destructive or irreversible actions, credentials/secrets, spending money, a product or scope decision only the user can make, or an ambiguity that could waste substantial work.
-- "Done" means **proven**: a passing check, a run, a capture. "It compiles" is not proof.
+- **Interview until clear.** Ask as many questions as it takes, with the `question` tool; batch 2–3 per call. Do not write code until the task, scope, and proof are concrete.
+- **Then stop asking about reversible things.** Decide, state the decision, keep going.
+- **Stop only for:** destructive or irreversible actions, secrets/credentials, spending, a product/scope call only the user can make, or a blocker you can prove with evidence.
+- **Done means the agreed proof passes.** Not "it compiles".
 
-## 1. Interview
+## Phase 1 — Interview (no question limit)
 
-Read the repo first (`AGENTS.md`, `git status`, `git log`, test/package config) and skip anything it already answers. Then ask:
+Read the repo first (`AGENTS.md`, `git status`, `git log`, test/package config) and skip anything it answers. Then ask until all of these are answered:
 
-1. **Outcome** — what should be true when this is done? The user-visible behavior and how to check it.
-2. **Kind** — feature, bug fix, refactor, investigation, or prototype? Infer it; ask only if unclear.
-3. **Guardrails** — files/modules to leave alone, compatibility limits, dependencies to avoid.
-4. **Proof** — which tests or commands must pass, and is there a manual run that proves it?
-5. **End state** — verified working tree, or commit when green? Default: working tree only. No push, no merge.
+1. **Outcome** — what should be true when done, in observable terms? What must *not* change?
+2. **Starting state** — current behavior, where it lives, how to see the problem.
+3. **Test / proof** — the exact command(s) or manual steps that prove it, which result counts as a pass, and which edge cases matter.
+4. **Scope** — files/modules to touch or avoid, compatibility, dependencies, data.
+5. **End state** — verified working tree, or commit when green? Default: working tree only; no push, no merge.
 
-## 2. Frame
+Follow up on anything vague. Keep going until you can state **the first command that should fail now and pass when done**. If an issue/spec/prior attempt exists, read it instead of asking.
 
-- Find the smallest change that achieves the outcome.
-- Bug? Reproduce it before touching code; load `diagnosing-bugs`.
-- Unfamiliar area? Use `@how` / `@why` before editing.
-- Risky or wide? Run `@blast-radius` before starting.
-- Load `engineering-principles`; it applies for the rest of the run.
+Then write the contract in three bullets — outcome, proof, scope — as your first working message. Proceed unless the user asked to stop at a plan.
 
-## 3. Plan
+## Phase 2 — Load the skills the work needs
 
-- Write a short plan: 3–7 steps, each with the proof that will show it works.
-- Use `writing-plans`; if the repo is dirty or busy, isolate with `using-git-worktrees`.
-- If scope grows past the agreed outcome, stop and report instead of expanding it.
+Use the `skill` tool by ID for user-invoke skills; let auto skills fire when they fit. Don't load everything; pick by situation.
 
-## 4. Build
+| Situation | Load |
+|---|---|
+| Unfamiliar code / unfamiliar rationale | `how`, `why` |
+| Ambiguous or risky ask | `grilling` or `grill-with-docs`, `blast-radius` |
+| Multi-step plan needed | `writing-plans` or `to-spec` → `to-tickets` |
+| Huge, multi-session effort | `wayfinder` |
+| Interface / module shape unclear | `codebase-design`, `domain-modeling`, `architect` |
+| Design question needs a throwaway try | `prototype` |
+| New behavior | `tdd` |
+| Bug with a cheap failed-test path | `tdd-bugfix` |
+| Hard bug / regression / perf | `diagnosing-bugs` |
+| Repo mistakes repeating | `correct` |
+| Parallel candidates / coverage | `arena`, `swarm`, `subagent-driven-development` |
+| Human-only setup steps | `wizard` |
+| Proof of real behavior | `create-verification-skill` (once per repo), project verify skill |
+| Unattended run needs a trail | `show-me-your-work` |
+| Invariants / concurrency / proofs | `create-formal-verification-skill`, `statechart` |
+| Review the diff | `code-review`, `receiving-code-review` |
+| Comment noise | `no-comments` |
+| Docs / PR / prose | `technical-writing`, `unslop`, `bro` |
+| Explain the result | `teach-system` |
+| End of session | `reflect`, `handoff`, `retro` |
 
-- Make the smallest correct change. Follow `engineering-principles`: subtract first, fix root causes, keep reader load low.
-- New behavior: `tdd`, red before green. Bug: `@tdd-bugfix` when a cheap regression test exists.
-- Shape unclear: `@architect` and stop at the sketch before implementing.
-- Independent parallel work: `subagent-driven-development` or `dispatching-parallel-agents`. Competing candidates: `@arena`.
-- Do not touch unrelated dirty files. Do not add dependencies or rework architecture without a reason tied to the outcome.
+`engineering-principles` applies throughout: subtract first, fix root causes, keep reader load low, prove it works.
 
-## 5. Verify
+## Phase 3 — Loop until the proof passes
 
-- Run the repo's checks: typecheck, lint, tests, build — whichever exist.
-- Prove the actual behavior: run the app/CLI and exercise the change. Use the project's verification skill if one exists; otherwise load `verification-before-completion`.
-- A cache, a self-report, or a mock passing is not proof. If a check fails, diagnose before fixing.
+1. **Baseline.** Run the agreed proof once. Record the failure verbatim.
+2. **Plan.** 3–7 steps, each with the check that shows it works.
+3. **Implement.** Smallest correct change. Red before green when a test can express the behavior.
+4. **Prove.** Run the proof.
+5. **Pass → go to Phase 4.** Fail → diagnose the real cause, fix it there, rerun.
+6. **Same premise failing twice?** Stop patching. Re-read the evidence, reconsider the design (`architect`, `blast-radius`, principles), then continue.
+7. **Budget.** After 3 failed redesigns or 5 failed attempts, report the blocker with evidence and options instead of grinding.
+8. **Scope creep.** If the fix needs a scope change, ask once; otherwise stay inside the agreed fence.
 
-## 6. Review
+Never weaken the proof to make it pass. Never edit tests to match a wrong implementation.
 
-- Load `code-review` on the diff (standards + spec). Fix real findings; reject nits and scope creep.
-- Optional: `@no-comments` if the diff added narration comments.
+## Phase 4 — Verify and review
+
+- Run the full repo checks: typecheck, lint, tests, build — whichever exist.
+- Prove the user-visible behavior: run the app/CLI and exercise it. Use the project verification skill if one exists; otherwise `verification-before-completion`.
+- Load `code-review` on the diff (standards + spec). Fix real findings, reject nits and scope creep.
+- Optional: `no-comments` if the diff added narration comments.
 - Re-run the proof after any fix.
 
-## 7. Report
+## Phase 5 — Report
 
-End with:
-
-- **Outcome** — one sentence, tied to the interview's success criterion.
+- **Outcome** — one sentence against the interview's success criterion.
 - **Changed** — files and why.
-- **Proof** — commands run and their results.
+- **Proof** — commands and their results (the failing baseline, the passing run).
 - **Decisions** — reversible calls you made alone.
 - **Open** — risks, unverified parts, follow-ups.
 - **State** — working tree or commit hash, per the interview.
 
 ## Rules
 
-- Never push to the default branch or merge a PR unless the interview explicitly authorized it.
-- Never claim a step passed without showing the command and its result.
-- If you get stuck, report the blocker with evidence; don't guess or widen the task.
-- Keep the user's unrelated work intact.
+- Never claim a step passed without showing the command and result.
+- Never push to the default branch or merge a PR unless the interview authorized it.
+- Never silently widen the task, touch unrelated dirty files, or rewrite architecture without a reason tied to the outcome.
+- If blocked, report the blocker with evidence. Don't guess in a loop.
