@@ -1,6 +1,7 @@
 ---
 name: deep-research
 description: Conduct preliminary research on a topic and generate research outline. For academic research, benchmark research, technology selection, etc.
+disable-model-invocation: true
 ---
 
 # Research Skill - Preliminary Research

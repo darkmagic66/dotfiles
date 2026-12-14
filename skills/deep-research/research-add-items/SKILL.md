@@ -1,6 +1,7 @@
 ---
 name: research-add-items
 description: Add items (research objects) to existing research outline.
+disable-model-invocation: true
 ---
 
 # Research Add Items - Supplement Research Objects

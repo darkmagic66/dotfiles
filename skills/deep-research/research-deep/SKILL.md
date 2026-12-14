@@ -1,6 +1,7 @@
 ---
 name: research-deep
 description: Read research outline, launch an independent subagent for each item for deep research.
+disable-model-invocation: true
 ---
 
 # Research Deep - Deep Research

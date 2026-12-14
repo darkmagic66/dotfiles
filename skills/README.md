@@ -25,7 +25,8 @@ skills/
 ├── frontend-design/       (plain folder, vendored from anthropics/skills, Apache 2.0)
 ├── mcp-builder/           (plain folder, vendored from anthropics/skills, adapted for OpenCode)
 ├── skill-creator/         (plain folder, vendored from anthropics/skills, adapted for OpenCode)
-├── deep-research/         (plain folder, vendored from Weizhena/Deep-Research-skills, MIT, adapted — 5 skills; needs the web-search agent)
+├── deep-research/         (plain folder, vendored from Weizhena/Deep-Research-skills, MIT, adapted — 5 skills; user-invoke, needs the web-search agent)
+├── pstack-skills/         (plain folder collection, adapted from cursor/plugins pstack, MIT — 21 skills: engineering-principles auto + 20 user-invoke; see OPENCODE-PORT.md)
 │
 │   -- kept for later: cloned by setup, but NOT added to setup_skills.sh yet --
 ├── vercel-skills/         (submodule: vercel-labs/skills — find-skills)

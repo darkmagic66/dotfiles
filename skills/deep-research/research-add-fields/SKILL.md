@@ -1,6 +1,7 @@
 ---
 name: research-add-fields
 description: Add field definitions to existing research outline.
+disable-model-invocation: true
 ---
 
 # Research Add Fields - Supplement Research Fields

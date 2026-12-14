@@ -17,26 +17,46 @@ SKILLS_DIR="$DOTFILES_DIR/skills"
 # Each entry: "<relative path under skills/>" — the folder containing SKILL.md.
 # Use "all" for a source to install every skill/<name>/ under that submodule.
 
-SUPERPOWERS_SKILLS=(all)                 # obra/superpowers — take all ~14 skills
+# obra/superpowers — the process base. Curated, not `all`: mattpocock owns TDD,
+# debugging, and diff review now, and finishing-a-development-branch is
+# superseded by the tstack PR skills when those land.
+SUPERPOWERS_SKILLS=(
+  brainstorming
+  writing-plans
+  executing-plans
+  subagent-driven-development
+  dispatching-parallel-agents
+  using-git-worktrees
+  verification-before-completion
+  receiving-code-review
+)
 
+# mattpocock/skills — implementation + design owner. Auto-invoke ones first,
+# then the user-invoke command skins (they carry disable-model-invocation).
 MATTP0COCK_SKILLS=(
+  # model-invoke
   productivity/grilling
-  productivity/grill-me
-  productivity/handoff
-  productivity/teach
   productivity/writing-for-agents
   engineering/tdd
   engineering/code-review
   engineering/codebase-design
   engineering/diagnosing-bugs
   engineering/domain-modeling
-  engineering/grill-with-docs
   engineering/prototype
   engineering/research
-  engineering/implement
   engineering/to-spec
   engineering/to-tickets
+  engineering/wizard
+  # user-invoke
+  productivity/grill-me
+  productivity/handoff
+  productivity/teach
+  engineering/grill-with-docs
+  engineering/implement
+  engineering/implement-spec
   engineering/wayfinder
+  engineering/improve-codebase-architecture
+  engineering/retro
   engineering/setup-matt-pocock-skills
 )
 
@@ -57,7 +77,9 @@ ADAPTED_SKILLS=(frontend-design mcp-builder skill-creator)
 # Vendored collections: one folder containing sibling skills, each installed
 # individually. deep-research's main skill was renamed from `research` to avoid
 # colliding with mattpocock's `research` (see its OPENCODE-PORT.md).
-SKILL_COLLECTIONS=(deep-research)
+# pstack-skills: 21 adapted from cursor/plugins pstack. All user-invoke except
+# engineering-principles; see its OPENCODE-PORT.md.
+SKILL_COLLECTIONS=(deep-research pstack-skills)
 
 # --- Agent skill discovery dirs --------------------------------------------
 # Edit this list to add/remove agents. Each agent will get symlinks to every skill.

@@ -1,6 +1,7 @@
 ---
 name: research-report
 description: Summarize deep research results into markdown report, cover all fields, skip uncertain values.
+disable-model-invocation: true
 ---
 
 # Research Report - Summary Report
