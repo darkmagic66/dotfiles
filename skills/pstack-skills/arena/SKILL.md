@@ -14,18 +14,18 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. All candidates run as the `pstack-worker` subagent, spawned via the `subagent` tool. Spawn at least two. Spawn more for multiple design directions, and repeat the same worker for extra candidates when the work is generation-bound, not judgment-sensitive. If a worker fails, proceed with fewer and say so.
+3. All candidates run as the `pstack-worker` worker/subagent. Delegate with your harness's subagent mechanism: OpenCode uses the `subagent` tool with the `pstack-worker` agent; Copilot CLI uses the `pstack-worker` custom agent (`~/.copilot/agents/`). If the harness auto-selects models (e.g. Copilot fusion), leave model choice to it — do not pin model IDs. If the harness has no subagent delegation, run candidates sequentially in the main session and say so. Spawn at least two. Spawn more for multiple design directions, and repeat the same worker for extra candidates when the work is generation-bound, not judgment-sensitive. If a worker fails, proceed with fewer and say so.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle (see `engineering-principles/references/principles.md`).
 
 ## Phase B: Fan out
 
-Spawn all N `pstack-worker` subagents via the `subagent` tool (OpenCode runs them in the background), each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
+Spawn all N `pstack-worker` workers through your harness's subagent mechanism (OpenCode: `subagent` tool; Copilot CLI: the `pstack-worker` agent), each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one read-only `pstack-judge` subagent via the `subagent` tool. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one read-only `pstack-judge` worker through the same mechanism (OpenCode: `subagent` tool; Copilot CLI: `pstack-judge` agent). If the harness has no subagent delegation, score the candidates yourself and say the cross-judge was skipped. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 

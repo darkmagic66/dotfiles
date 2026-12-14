@@ -10,7 +10,7 @@ Yuki mode = interview first, then an autonomous loop until it works. The user ha
 
 ## Contract
 
-- **Interview until clear.** Ask as many questions as it takes, with the `question` tool; batch 2–3 per call. Do not write code until the task, scope, and proof are concrete.
+- **Interview until clear.** Ask as many questions as it takes, with the harness's question mechanism (OpenCode: `question` tool; Copilot CLI: `ask_user` or a direct chat question); batch 2–3 per call. Do not write code until the task, scope, and proof are concrete.
 - **Then stop asking about reversible things.** Decide, state the decision, keep going.
 - **Stop only for:** destructive or irreversible actions, secrets/credentials, spending, a product/scope call only the user can make, or a blocker you can prove with evidence.
 - **Done means the agreed proof passes.** Not "it compiles".
@@ -31,7 +31,7 @@ Then write the contract in three bullets — outcome, proof, scope — as your f
 
 ## Phase 2 — Load the skills the work needs
 
-Use the `skill` tool by ID for user-invoke skills; let auto skills fire when they fit. Don't load everything; pick by situation.
+Use your harness's skill mechanism: OpenCode loads a skill by ID with the `skill` tool (or `@name`); Copilot CLI invokes it with `/name` in the prompt, or lets the description trigger it. Let auto skills fire when they fit. Don't load everything; pick by situation.
 
 | Situation | Load |
 |---|---|
@@ -94,3 +94,9 @@ Never weaken the proof to make it pass. Never edit tests to match a wrong implem
 - Never push to the default branch or merge a PR unless the interview authorized it.
 - Never silently widen the task, touch unrelated dirty files, or rewrite architecture without a reason tied to the outcome.
 - If blocked, report the blocker with evidence. Don't guess in a loop.
+
+## Harness notes
+
+- **OpenCode:** `question` for the interview; `skill` by ID or `@name`; subagents `pstack-worker`, `pstack-judge`, `comment-sicko` with models pinned in their agent files.
+- **Copilot CLI:** `ask_user` (or a direct chat question) for the interview; `/name` to invoke a skill; custom agents in `~/.copilot/agents/` (`pstack-worker`, `pstack-judge`, `comment-sicko`). With Copilot fusion, leave model selection to the harness.
+- **Missing tool or agent?** Use the closest equivalent the harness has, or do the step in the main session and say so. Never assume an OpenCode-only command exists.

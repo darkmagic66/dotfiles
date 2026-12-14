@@ -12,7 +12,7 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
 
 ## 1. Explain
 
-Spawn one built-in `explore` subagent (read-only) via the `subagent` tool that explores and explains in one pass. Give it the user's question and this brief:
+Spawn one read-only subagent that explores and explains in one pass: OpenCode uses the built-in `explore` subagent via the `subagent` tool; Copilot CLI uses its read-only explorer agent (or none — explore read-only yourself). Give it the user's question and this brief:
 
 > You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 

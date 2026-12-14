@@ -232,6 +232,22 @@ done
 
 echo
 echo "Done. Installed ${#SKILL_PATHS[@]} skills to ${#AGENT_SKILL_DIRS[@]} agent dirs."
+
+# --- Copilot CLI custom agents ---------------------------------------------
+# Symlinked separately from skills: Copilot CLI reads personal agents from
+# ~/.copilot/agents (or $COPILOT_HOME/agents), not from the skill dirs. The
+# agent files omit `model` so Copilot's model selection (fusion) chooses it.
+COPILOT_AGENTS_SRC="$DOTFILES_DIR/copilot/agents"
+COPILOT_AGENTS_DIR="${COPILOT_HOME:-$HOME/.copilot}/agents"
+if [[ -d "$COPILOT_AGENTS_SRC" ]]; then
+  mkdir -p "$COPILOT_AGENTS_DIR"
+  for agent_file in "$COPILOT_AGENTS_SRC"/*.agent.md; do
+    [[ -f "$agent_file" ]] || continue
+    ln -sfn "$agent_file" "$COPILOT_AGENTS_DIR/$(basename "$agent_file")"
+  done
+  echo "Linked Copilot CLI agents to: $COPILOT_AGENTS_DIR"
+fi
+
 echo
 echo "To update skills later:   bash $DOTFILES_DIR/script/setup_skills.sh --update"
 echo "To add a new skill:       see $SKILLS_DIR/README.md"

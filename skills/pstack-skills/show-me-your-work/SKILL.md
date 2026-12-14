@@ -64,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Independent review of the trail
 
-Before handing back, spawn one read-only `pstack-judge` subagent via the `subagent` tool. Self-review is not a substitute. Pass it the audit trail path and the run's context the caller provides. It reads the trail, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, spawn one read-only `pstack-judge` worker with your harness's subagent mechanism (OpenCode: `subagent` tool; Copilot CLI: the `pstack-judge` agent). If no subagent is available, do the review yourself and label it self-review. Self-review is not a substitute for an independent pass. Pass it the audit trail path and the run's context the caller provides. It reads the trail, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

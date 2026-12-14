@@ -49,6 +49,18 @@ but never symlinked or advertised. To enable one later:
   `expand_source` cannot reach it; add its folder path directly. It also expects
   a Playwright MCP server.
 
+## Cross-harness notes
+
+- Skills are symlinked to `~/.agents/skills` among the four agent dirs; GitHub
+  Copilot CLI also reads `~/.agents/skills`, so the same skills load there
+  (invoke with `/skill-name` in a prompt). Copilot CLI ignores
+  `disable-model-invocation`, so user-invoke skills may auto-trigger there.
+- `setup_skills.sh` also links `copilot/agents/*.agent.md` to
+  `~/.copilot/agents/` for Copilot CLI custom subagents
+  (`pstack-worker`, `pstack-judge`, `comment-sicko`). They omit `model`, so
+  Copilot fusion selects it. OpenCode equivalents live in
+  `opencode/.config/opencode/agents/`.
+
 ## Setup on a new machine
 
 After cloning the dotfiles repo:
