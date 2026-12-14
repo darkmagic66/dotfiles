@@ -13,3 +13,12 @@
 [submodule "skills/understand-anything"]
 	path = skills/understand-anything
 	url = https://github.com/Egonex-AI/Understand-Anything.git
+[submodule "skills/vercel-skills"]
+	path = skills/vercel-skills
+	url = https://github.com/vercel-labs/skills.git
+[submodule "skills/agent-browser"]
+	path = skills/agent-browser
+	url = https://github.com/vercel-labs/agent-browser.git
+[submodule "skills/luxor-claude-marketplace"]
+	path = skills/luxor-claude-marketplace
+	url = https://github.com/manutej/luxor-claude-marketplace.git

@@ -25,8 +25,28 @@ skills/
 ├── frontend-design/       (plain folder, vendored from anthropics/skills, Apache 2.0)
 ├── mcp-builder/           (plain folder, vendored from anthropics/skills, adapted for OpenCode)
 ├── skill-creator/         (plain folder, vendored from anthropics/skills, adapted for OpenCode)
-└── deep-research/         (plain folder, vendored from Weizhena/Deep-Research-skills, MIT, adapted — 5 skills; needs the web-search agent)
+├── deep-research/         (plain folder, vendored from Weizhena/Deep-Research-skills, MIT, adapted — 5 skills; needs the web-search agent)
+│
+│   -- kept for later: cloned by setup, but NOT added to setup_skills.sh yet --
+├── vercel-skills/         (submodule: vercel-labs/skills — find-skills)
+├── agent-browser/         (submodule: vercel-labs/agent-browser — agent-browser; also needs npm i -g agent-browser + agent-browser install)
+└── luxor-claude-marketplace/ (submodule: manutej/luxor-claude-marketplace — playwright-visual-testing)
 ```
+
+### Skills kept but not installed
+
+`vercel-skills`, `agent-browser`, and `luxor-claude-marketplace` are submodules on
+purpose: `setup_skills.sh` does not select any skill from them, so they are cloned
+but never symlinked or advertised. To enable one later:
+
+- **find-skills** — add `VERCEL_SKILLS=(find-skills)` and
+  `expand_source "vercel-skills" "${VERCEL_SKILLS[@]}"`.
+- **agent-browser** — same pattern, plus install its runtime
+  (`npm i -g agent-browser && agent-browser install`).
+- **playwright-visual-testing** — its SKILL.md sits at
+  `plugins/luxor-specialized-tools/skills/playwright-visual-testing/`, so
+  `expand_source` cannot reach it; add its folder path directly. It also expects
+  a Playwright MCP server.
 
 ## Setup on a new machine
 
