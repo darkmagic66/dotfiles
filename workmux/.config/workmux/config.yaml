@@ -1,0 +1,19 @@
+# Global workmux defaults, stowed from dotfiles (workmux package).
+# Project-level overrides live in each repo's .workmux.yaml.
+agent: opencode
+nerdfont: true
+
+# tmux.conf renders @workmux_status in window-status-format itself, so
+# workmux must not rewrite the status format per session.
+status_format: false
+
+status_icons:
+  working: '🤖'
+  waiting: '💬'
+  done: '✅'
+
+# Default layout for every new worktree: agent on top, shell below.
+panes:
+  - command: <agent>
+    focus: true
+  - split: horizontal

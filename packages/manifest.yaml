@@ -54,6 +54,7 @@ linux:     # pacman; arch-family only
   - discord
   - obs-studio
   - opencode2-bin
+  - workmux-bin              # git worktrees + tmux agent windows (AUR prebuilt)
 
 macos_casks:    # brew --cask (alacritty excluded: Gatekeeper-blocked; kitty is the mac terminal)
   - kitty
@@ -82,6 +83,7 @@ macos_extra:    # brew formulas beyond common
   - yazi                          # terminal file manager (also in linux group: pacman)
   - mole                          # tw93/Mole Mac cleaner CLI (`mo`); macOS-only — AUR `mole` is an unrelated SSH-tunnel tool
   - anomalyco/tap/opencode-v2   # opencode v2 (tap formula; mac only)
+  - raine/workmux/workmux       # git worktrees + tmux agent windows (tap formula)
 
 # (curl_scripts group retired — every supported OS now has a package-manager
 # route: arch = AUR opencode2-bin, mac = brew tap formula)

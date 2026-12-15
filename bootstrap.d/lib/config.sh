@@ -58,7 +58,7 @@ fi
   echo "      Running Stow Process         "
   echo "==================================="
   # Common packages: stowed on every platform
-  stow -t "$HOME" ${STOW_DRY[@]+"${STOW_DRY[@]}"} zsh tmux herdr nvim kitty alacritty ideavim opencode xxh git zed yazi
+  stow -t "$HOME" ${STOW_DRY[@]+"${STOW_DRY[@]}"} zsh tmux herdr nvim kitty alacritty ideavim opencode workmux xxh git zed yazi
   # Obsidian is vault-scoped, so its package mirrors a $HOME-relative vault
   # path. --no-folding keeps ~/note a real dir: folding would symlink the
   # whole notes tree into the repo and write new notes as untracked files.

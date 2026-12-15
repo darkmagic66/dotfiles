@@ -76,6 +76,7 @@ alias ll="eza -l --git --group-directories-first"
 alias la="eza -la --git --group-directories-first"
 alias lt="eza --tree --level=2"
 alias lr="eza -l --sort=modified"
+alias wm="workmux"
 
 # --- zsh options ------------------------------------------------------------
 ZVM_VI_INSERT_ESCAPE_BINDKEY=jk
