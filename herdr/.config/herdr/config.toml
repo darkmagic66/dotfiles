@@ -34,9 +34,12 @@ reload_config = "prefix+shift+r"
 
 # Toggle the sidebar (workspace/agent panel) — "toggle workspace".
 # herdr defaults this to prefix+b; prefix+shift+w is herdr's default
-# rename_workspace, so rename moves to the freed prefix+b instead of losing it.
+# rename_workspace, so rename moves to tmux's rename-session key (prefix+$).
 toggle_sidebar = "prefix+shift+w"
-rename_workspace = "prefix+b"
+rename_workspace = "prefix+$"
+
+# tmux: prefix+, rename-window. Workspace is the session analog, tab the window.
+rename_tab = "prefix+comma"
 
 # tmux: base-index 1 + prefix+1..9 window jump
 switch_tab = "prefix+1..9"
