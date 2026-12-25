@@ -102,8 +102,8 @@ blue = "#458588"
 accent = "#cc241d"
 
 [ui]
-# tmux: status-position bottom
-tab_bar_position = "bottom"
+# tmux: status-position top
+tab_bar_position = "top"
 # tmux: status-right ' %Y-%m-%d %H:%M '
 tab_bar_right = [
   { type = "datetime", format = "%Y-%m-%d %H:%M" },
