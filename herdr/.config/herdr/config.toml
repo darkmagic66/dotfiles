@@ -113,3 +113,9 @@ mouse_capture = true
 copy_on_select = true
 # tmux: set-titles-string '#S:#I.#P #W' (workspace:tab ≈ session:window)
 window_title = "{workspace}:{tab}"
+
+[ui.sound]
+# waku-waku for all agent notifications (done + needs-attention).
+# Relative paths resolve from this config's dir; `sounds` there symlinks to
+# the repo-root sound/ folder.
+path = "sounds/waku-waku.mp3"
