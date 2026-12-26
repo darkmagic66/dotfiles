@@ -54,7 +54,7 @@ Leader is **Space**. Zed's Vim mode already covers the shared NvChad defaults:
 | `Space d u s` | Debugger panel |
 | `Space z` | Toggle centered layout |
 | `Space h` / `Space v` | New center terminal |
-| `Space p t` / `Alt-h` / `Alt-i` / `Alt-v` | Toggle terminal panel (Alt keys work from anywhere) |
+| `Space p t` / `Alt-i` / `Alt-v` | Toggle terminal panel (Alt keys work from anywhere) |
 | `Space /` | Toggle comment(s) |
 | `Space m t` / `Space m s` | Markdown preview to the side |
 | `Space m T` / `Space m p` | Markdown preview |

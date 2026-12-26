@@ -65,7 +65,6 @@
   {
     "context": "Workspace && !menu",
     "bindings": {
-      "alt-h": "terminal_panel::Toggle",
       "alt-i": "terminal_panel::Toggle",
       "alt-v": "terminal_panel::Toggle"
     }

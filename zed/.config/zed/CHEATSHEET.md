@@ -72,7 +72,7 @@ Most mappings are normal-mode only unless noted.
 | `F4` | Contextual debug task list |
 | `Space h` / `Space v` | New center terminal |
 | `Space p t` | Toggle terminal panel |
-| `Alt-h` / `Alt-i` / `Alt-v` | Toggle terminal panel from anywhere, including inside it |
+| `Alt-i` / `Alt-v` | Toggle terminal panel from anywhere, including inside it |
 
 ## Markdown
 
@@ -108,7 +108,7 @@ In the command palette: `:w`, `:wq`, `:q`, `:bd`, `:vs`, `:sp`, `:E`, `:te`,
   horizontal/vertical splits.
 - Terminal mode keeps normal shell keys; `Ctrl-h/j/k/l` are not forwarded to
   tmux/herdr.
-- `Alt-h` / `Alt-i` / `Alt-v` are global terminal-panel toggles, so they still
+- `Alt-i` / `Alt-v` are global terminal-panel toggles, so they still
   close the panel after it takes focus. In the project panel, use `Ctrl-n` to
   close it.
 - `close_panel_on_toggle` is on, so a panel's toggle-close chord actually hides

@@ -41,6 +41,14 @@ rename_workspace = "prefix+$"
 # tmux: prefix+, rename-window. Workspace is the session analog, tab the window.
 rename_tab = "prefix+comma"
 
+# Switch active tab (window) left/right.
+previous_tab = "cmd+shift+h"
+next_tab = "cmd+shift+l"
+
+# Switch active workspace (session) up/down.
+previous_workspace = "cmd+shift+k"
+next_workspace = "cmd+shift+j"
+
 # tmux: base-index 1 + prefix+1..9 window jump
 switch_tab = "prefix+1..9"
 
