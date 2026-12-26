@@ -76,7 +76,7 @@ CUSTOM_SKILLS_DIR="$SKILLS_DIR/custom-personal-skill"
 # Vendored from upstream and adapted — provenance lives in each folder
 # (LICENSE.txt / OPENCODE-PORT.md). Listed explicitly so a moved or renamed
 # one fails loudly instead of silently dropping out of every agent.
-ADAPTED_SKILLS=(frontend-design mcp-builder skill-creator herdr)
+ADAPTED_SKILLS=(frontend-design mcp-builder skill-creator herdr feel-lab)
 
 # Vendored collections: one folder containing sibling skills, each installed
 # individually. deep-research's main skill was renamed from `research` to avoid
