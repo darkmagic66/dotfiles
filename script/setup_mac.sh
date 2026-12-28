@@ -93,6 +93,17 @@ dflt com.apple.dock tilesize -int 36
 # Dock magnification (cursor-hover zoom) — off; static icons only
 dflt com.apple.dock magnification -bool false
 
+# Disable Hot Corners (bottom-left was opening Quick Note on stray clicks).
+# 0 = no action, 0 modifier = no trigger key needed.
+dflt com.apple.dock wvous-tl-corner -int 0
+dflt com.apple.dock wvous-tr-corner -int 0
+dflt com.apple.dock wvous-bl-corner -int 0
+dflt com.apple.dock wvous-br-corner -int 0
+dflt com.apple.dock wvous-tl-modifier -int 0
+dflt com.apple.dock wvous-tr-modifier -int 0
+dflt com.apple.dock wvous-bl-modifier -int 0
+dflt com.apple.dock wvous-br-modifier -int 0
+
 # Group windows by application in Mission Control. Required with AeroSpace:
 # it parks windows bottom-right and Mission Control shrinks them unreadably
 # small without grouping. See "A note on mission control" in AeroSpace guide.
