@@ -6,8 +6,6 @@ local b = null_ls.builtins
 local opts = {
   sources = {
     b.formatting.prettierd,
-    
-    b.diagnostics.mypy,
     -- b.diagnostics.ruff,
     b.formatting.black,
 

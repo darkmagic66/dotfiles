@@ -70,7 +70,6 @@ return {
         "stylua",
         "prettierd",
         -- python
-        "mypy",
         "ruff",
         "black",
         "debugpy",

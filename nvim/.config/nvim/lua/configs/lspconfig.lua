@@ -74,9 +74,21 @@ vim.lsp.config("dbml_ls", {
   root_markers = { ".git" },
 })
 
--- python: restrict to python filetype
+-- python: restrict to python filetype; warn on unused variables (pyright
+-- defaults this rule to "none"). nvim-lspconfig disables tagged hints by
+-- default, which hides unused-variable ("unnecessary" tag) diagnostics.
 vim.lsp.config("pyright", {
   filetypes = { "python" },
+  settings = {
+    pyright = {
+      disableTaggedHints = false,
+    },
+    python = {
+      analysis = {
+        reportUnusedVariable = "warning",
+      },
+    },
+  },
 })
 
 -- go: custom cmd, filetypes, root_markers, settings
