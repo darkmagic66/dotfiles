@@ -21,6 +21,14 @@ for _, lsp in ipairs(servers) do
   vim.lsp.config(lsp, {})
 end
 
+-- Diagnostics: show the message on its own virtual line below the code instead
+-- of inline virtual text (which is clipped at the right edge on long lines).
+-- Core Neovim 0.11+ feature; overrides NvChad's diagnostic_config defaults.
+vim.diagnostic.config {
+  virtual_text = false,
+  virtual_lines = true,
+}
+
 -- typescript: TypeScript 7 replaced tsserver.js with a native language server.
 -- ts_ls drives tsserver.js and, on a TypeScript 7 workspace, silently falls back
 -- to its own bundled TypeScript 6. So the two servers are split per project:
