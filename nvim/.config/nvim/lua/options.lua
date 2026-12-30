@@ -20,10 +20,12 @@ o.ruler = true
 o.cursorline = true
 o.cursorlineopt = "number"
 
--- Long lines: no display wrapping by default. Prose filetypes hard-wrap at 80
--- instead (see the FileType autocmd in autocmds.lua). Code keeps textwidth=0,
--- so strings, imports and URLs are never split.
-o.wrap = false
+-- Long lines: soft-wrap on screen (same buffer line, no newline inserted).
+-- linebreak prefers breaking at word boundaries instead of mid-word.
+-- Prose filetypes still hard-wrap at 80 (see the FileType autocmd in
+-- autocmds.lua); code keeps textwidth=0, so the file itself is never split.
+o.wrap = true
+o.linebreak = true
 
 -- .dbml has no built-in filetype; register it so the LSP and ftplugin hooks
 -- apply. Must run at startup, before the first buffer is read.

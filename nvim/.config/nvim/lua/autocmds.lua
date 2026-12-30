@@ -71,14 +71,11 @@ vim.api.nvim_create_autocmd("InsertLeave", {
 })
 
 -- Prose hard-wraps at 80 columns (`formatoptions` + `t` inserts the newline
--- while typing), instead of only wrapping on screen. Code filetypes are not
--- wrapped at all, so they keep textwidth=0 and are never split mid-line.
+-- while typing). Code keeps textwidth=0, so the file itself is never split;
+-- long code lines only soft-wrap on screen (global `wrap`/`linebreak` in
+-- options.lua).
 -- gitcommit is left alone: Neovim already sets textwidth=72 and formatoptions+=t
 -- for it, which is the committing convention.
---
--- One handler on FileType * rather than a pattern list, because `wrap` is a
--- window option: setting it only for prose would leave it on when the same
--- window switches to a code buffer.
 local prose = {
   markdown = true,
   quarto = true,
@@ -95,14 +92,11 @@ local prose_group = vim.api.nvim_create_augroup("ProseWrap", { clear = true })
 vim.api.nvim_create_autocmd("FileType", {
   group = prose_group,
   pattern = "*",
-  desc = "hard-wrap prose at 80 columns, never wrap code",
+  desc = "hard-wrap prose at 80 columns",
   callback = function()
     if prose[vim.bo.filetype] then
       vim.opt_local.textwidth = 80
       vim.opt_local.formatoptions:append "t"
-      vim.opt_local.wrap = true
-    else
-      vim.opt_local.wrap = false
     end
   end,
 })
